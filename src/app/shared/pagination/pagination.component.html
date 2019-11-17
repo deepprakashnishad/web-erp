@@ -1,0 +1,6 @@
+<div class="pagination" *ngIf="count > 0">
+  <span>{{ getMin() }} to {{ getMax() }} of {{ count }} questions</span>
+  <button (click)="onPrev()" [disabled]="page === 1 || loading">Previous</button>
+  <button *ngFor="let pageNum of getPages()" (click)="onPage(pageNum)"></button>
+  <button (click)="onNext()" [disabled]="lastPage() || loading">Next</button>
+</div>

@@ -1,0 +1,21 @@
+<div fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="0.1%" fxLayoutAlign="space-around center">
+	<div 
+		*ngFor="let address of addresses; index as i" 
+		fxLayout="row wrap"
+		fxLayoutGap="16px"
+		class="container">
+			<div fxLayout="column" fxLayoutAlign="start start">
+				<p>{{address.name}}</p>
+				<p>{{address.street1}}, {{address.street2}}</p>
+				<p>{{address.city}}, {{address.state}}</p>
+				<p>{{address.country}} - {{address.pincode}}</p>
+				<p>Contact 1 - {{address.mobile1}}</p>
+				<p>Contact 1 - {{address.mobile2}}</p>
+				<div class="button-row">
+					<button mat-raised-button color="primary" (addressSaved)="onAddressSaved($event)" (click)="openCreateAddressDialog(address, i)">Edit</button>	
+					<button mat-raised-button color="warn" (click)="delete(address, i)">Delete</button>
+				</div>
+			</div>
+	</div>
+</div>
+<button mat-raised-button (addressSaved)="onAddressSaved($event)" color="primary" (click)="openCreateAddressDialog(mAddress, -1)">Create</button>

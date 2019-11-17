@@ -1,0 +1,51 @@
+<mat-card>
+	<mat-card-header>
+		<mat-card-title>Payment Terms</mat-card-title>
+	</mat-card-header>
+	<mat-card-content >
+		<form [formGroup]="paymentTermLineForm" fxLayout="row" fxLayoutAlign="space-around start">
+			<input type="hidden" formControlName="sequence">
+			<div fxFlex="auto" fxLayout="column">
+				<h3>Term Type</h3>
+				<mat-radio-group formControlName="dueType" [(ngModel)]="dueType" fxLayout="column" fxLayoutGap="10px">
+					<mat-radio-button value="Balance">Balance</mat-radio-button>
+					<mat-radio-button value="Fixed">Fixed</mat-radio-button>
+					<mat-radio-button value="Percent">Percent</mat-radio-button>
+				</mat-radio-group>
+				<mat-form-field fxFlex="80%" appearance="outline" *ngIf="dueType!=='Balance'">
+
+					<mat-label>Value</mat-label>
+					<input matInput placeholder="Value" formControlName="amountValue">
+					<span matSuffix *ngIf="dueType==='Percent'"><i class="fa fa-percent" aria-hidden="true"></i>
+</span>
+				</mat-form-field>
+			</div>
+			<div fxFlex="auto">
+				<h3>Due Date Computation</h3>
+				<div fxLayout fxLayoutAlign="start stretch" fxLayoutGap="16px">
+					<mat-label>Number of Days</mat-label>
+					<mat-divider [vertical]="true"></mat-divider>
+					<div fxLayout="column">
+						<mat-radio-group [(ngModel)]="option" formControlName="option" fxLayout="column" fxLayoutGap="10px">
+							<mat-radio-button value="daysAfterInvoiceDate">Day(s) after the invoice date</mat-radio-button>
+							<mat-radio-button value="daysAfterInvoiceMonth">Day(s) after the end of the invoice Month(Net EOM)</mat-radio-button>
+							<mat-radio-button value="followingMonthLastDate">Last day of the following month</mat-radio-button>
+							<mat-radio-button value="currentMonthLastDate">Last day of the current month</mat-radio-button>
+						</mat-radio-group>
+						<mat-form-field class="title" fxFlex="80%" appearance="outline" *ngIf="option=='daysAfterInvoiceMonth' || option=='daysAfterInvoiceDate'">
+
+							<mat-label>Days</mat-label>
+							<input matInput placeholder="Days" formControlName="days">
+							<span matSuffix>days</span>
+						</mat-form-field>
+					</div>
+				</div>
+			</div>
+		</form>
+	</mat-card-content>
+	<mat-card-actions class="button-row">
+		<button mat-raised-button color="primary" (click)="saveAndClose()" [disabled]="paymentTermLineForm.invalid">Save & Close</button>
+		<button mat-raised-button color="warn" (click)="saveAndCreateNew()"  [disabled]="paymentTermLineForm.invalid">Save & Create New</button>
+		<button mat-raised-button (click)="closeDialog()">Close</button>
+	</mat-card-actions>
+</mat-card>

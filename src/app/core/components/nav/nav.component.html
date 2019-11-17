@@ -1,0 +1,13 @@
+<mat-toolbar class="navbar" color="primary">
+	<span>My ERP</span>
+	<div>
+		<span class="nav-item" [routerLink]="['']">Home</span>
+		<span class="nav-item" [routerLink]="['resource/index']">Resources</span>
+		<span class="nav-item" [routerLink]="['role/index']">Role</span>
+		<span class="nav-item" [routerLink]="['person/index']">Person</span>
+		<span class="nav-item" [routerLink]="['accounts/index']">Accounting</span>
+		<span class="nav-item" [routerLink]="['settings']">Settings</span>
+		<span class="nav-item" *ngIf="!isAuthenticated" [routerLink]="['login']">Sign In</span>
+		<span class="nav-item" *ngIf="isAuthenticated" [routerLink]="['']">Sign Out</span>
+	</div>
+</mat-toolbar>

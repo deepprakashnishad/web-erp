@@ -1,0 +1,70 @@
+@import "~angular-notifier/styles.scss";
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";
+
+html, body{
+	margin: 0px;
+	padding: 0px;
+	width: 100%;
+}
+
+@-webkit-keyframes fadeout {
+	0% {opacity: 1;}
+	100% {opacity: 0;}
+}
+
+@keyframes fadeout {
+	0% {opacity: 1;}
+	100% {opacity: 0;}
+}
+
+@-webkit-keyframes fadein {
+	0% {opacity: 0;}
+	100% {opacity: 1;}
+}
+
+@keyframes fadein {
+	0% {opacity: 0;}
+	100% {opacity: 1;}
+}
+
+.inline-form-group{
+  margin-left: 20px;
+}
+
+.button-row button, .button-row a{
+  margin-right: 12px;
+}
+
+.center-block{
+	text-align: center;
+}
+
+strong{
+	font-weight: bold;
+}
+
+.box{
+	border: 2px solid;
+	border-radius:15px;
+	padding: 5px;
+}
+
+.full-width{
+	width:100%;
+}
+
+mat-card-header{
+	margin-bottom: 16px;
+}
+
+mat-card-content{
+	padding-top: 16px;
+}
+
+mat-form-field{
+	width: 100%;
+}
+
+mat-tab{
+	padding: 16px;
+}

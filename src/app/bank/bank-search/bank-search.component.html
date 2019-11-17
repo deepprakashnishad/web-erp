@@ -1,0 +1,21 @@
+<div fxLayout="row">
+	<div fxFlex>
+		<form>
+			<mat-form-field>
+			  <input type="text" placeholder="Select Bank" matInput [formControl]="mControl" [matAutocomplete]="auto" (focus)="onFocus()">
+			</mat-form-field>
+
+			<mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="itemSelected($event)">
+			  <mat-option *ngFor="let item of itemFilteredList | async" [value]="item">{{item.name}} | {{item.ifsc}}</mat-option>
+			</mat-autocomplete>
+		</form>
+	</div>
+	<div fxFlex="20">
+		<button mat-button color="primary" *ngIf="!selectedBank" [routerLink]="['/bank/create']">
+			Create <mat-icon aria-label="Add">add</mat-icon>
+		</button>
+		<button mat-button color="primary" *ngIf="selectedBank" routerLink="/bank/update/{{selectedBank.id}}">
+			Edit <mat-icon aria-label="Edit">edit</mat-icon>
+		</button>
+	</div>
+</div>

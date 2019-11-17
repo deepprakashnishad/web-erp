@@ -1,0 +1,29 @@
+<mat-toolbar>
+	<mat-toolbar-row>Banks Accounts</mat-toolbar-row>
+</mat-toolbar>
+<mat-card>
+	<mat-card-header>
+		<button mat-raised-button color="primary" routerLink="/bank/add-account/{{accountUserType}}/{{accountUserId}}">Create</button>
+	</mat-card-header>
+	<mat-card-content>
+		<mat-divider></mat-divider>
+		<div *ngIf="bankAccounts.length===0">No bank account found</div>
+		<div fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="0.1%" fxLayoutAlign="space-around center">
+			<div 
+				*ngFor="let account of bankAccounts; index as i" 
+				fxLayout="row wrap"
+				fxLayoutGap="2%"
+				class="bank-container" routerLink='/bank/edit-account/{{accountUserType}}/{{accountUserId}}/{{account.id}}'>
+					<div fxLayout="column" fxLayoutAlign="start start">
+						<h4>{{account.accountHolderName}}</h4>
+						<div>Acc. Number - {{account.accountNumber}}</div>
+						<div>Bank - {{account.bank}}</div>
+						<div>IFSC - {{account.ifsc}}</div>
+						<div class="button-row">
+							<button mat-raised-button color="warn" (click)="delete(bank, i)">Delete</button>
+						</div>
+					</div>
+			</div>
+		</div>		
+	</mat-card-content>
+</mat-card>

@@ -1,0 +1,51 @@
+<form [formGroup]="inputForm">
+	<div class="row">
+		<div class="col-md-6">
+			<div class="row">
+				<div class="col-md-12">
+					<h6>{{selectedPanelHeader}}</h6>		
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-md-12">
+					<mat-chip-list #itemChipList removable="true">
+						<mat-chip *ngFor="let item of selectedItemList" removable="true" selected="true" 		color="accent" (remove)="removeItem(item)" (click)="selectItem(item)">
+							{{item[filterProperty]}} <mat-icon matChipRemove>cancel</mat-icon>
+						</mat-chip>
+						<input 
+							matInput
+							placeholder="Add {{itemName}}..."
+							formControlName="inputControl"
+							[matAutocomplete] = "auto"
+				        	[matChipInputFor]="itemChipList"
+				            [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+				            [matChipInputAddOnBlur]="false" />
+					</mat-chip-list>
+					<mat-autocomplete #auto="matAutocomplete" (optionSelected)="selected($event)">
+					    <mat-option *ngFor="let item of filteredList | async" [value]="item">
+					      {{item[filterProperty]}}
+					    </mat-option>
+					</mat-autocomplete>	
+				</div>
+			</div>	
+		</div>
+		<div class="col-md-6">
+			<div class="row">
+				<div class="col-md-12">
+					<h6>{{completeListPanelHeader}}</h6>		
+				</div>
+				<div class="col-md-12">
+					<mat-chip-list multiple>
+						<mat-chip *ngFor="let item of itemList" [selectable]="selectable"
+			            [selected]="isSelected(item)"
+			            (click)="selectItem(item)">{{item[filterProperty]}}</mat-chip>
+					</mat-chip-list>
+				</div>	
+			</div>
+		</div>
+		<div class="button-row">
+			<button mat-raised-button type="reset" color="primary" (click)="save()" class="m-2">Save</button>
+			<button mat-raised-button type="reset" color="warn" (click)="resetForm()" class="m-2">Reset</button>
+		</div>
+	</div>
+</form>

@@ -1,0 +1,21 @@
+<div fxLayout="row">
+	<div fxFlex>
+		<form>
+			<mat-form-field>
+			  <input type="text" placeholder="Select Partner" matInput [formControl]="mControl" [matAutocomplete]="auto" (focus)="onFocus()">
+			</mat-form-field>
+
+			<mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="itemSelected($event)">
+			  <mat-option *ngFor="let item of itemFilteredList | async" [value]="item">{{item.name}}</mat-option>
+			</mat-autocomplete>
+		</form>
+	</div>
+	<div fxFlex="20">
+		<button mat-button color="primary" *ngIf="!selectedPartner" [routerLink]="['/partner/create']">
+			Create <mat-icon aria-label="Edit">add</mat-icon>
+		</button>
+		<button mat-button color="primary" *ngIf="selectedPartner" routerLink="/partner/update/{{selectedPartner.id}}">
+			Edit <mat-icon aria-label="Edit">edit</mat-icon>
+		</button>
+	</div>
+</div>

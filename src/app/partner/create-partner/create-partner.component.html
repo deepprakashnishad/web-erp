@@ -1,0 +1,151 @@
+<mat-toolbar fxLayout="row">
+	<mat-label>Create New Partner</mat-label>
+	<div fxFlex="auto"></div>
+	<div class="button-row">
+		<button mat-raised-button color="primary" (click)="savePartner()">
+		  	<i class="fa fa-save"></i>
+		  	<span *ngIf="partner.id">Update</span><span *ngIf="!partner.id">Save</span>
+		  </button>
+		  <button mat-button>
+			<i class="fa fa-trash"></i>
+		  	Discard
+		  </button>
+	</div>
+</mat-toolbar>
+<mat-card>
+	<mat-card-header>
+		<form [formGroup]="partnerForm" fxLayout="row" fxLayoutAlign="start start" fxLayoutGap="10px">
+			<mat-card>
+				<img src="assets/images/blank-profile-picture_100X100.png">
+			</mat-card>
+			<div fxLayout="column" fxLayoutAlign="space-between start">
+				<mat-radio-group aria-label="Select an option" formControlName="partnerType">
+					<mat-radio-button value="company">Company</mat-radio-button>
+				  <mat-radio-button value="individual">Individual</mat-radio-button>
+				</mat-radio-group>
+				<mat-form-field class="title" fxFlexAlign="bottom" appearance="outline">
+					<mat-label>Name</mat-label>
+					<input matInput placeholder="Name" formControlName="name">
+				</mat-form-field>
+				<div fxLayoutGap="15px" *ngIf="partner.partnerType==='individual'">
+					<app-partner-search (selected)="selected($event)"></app-partner-search>
+					<mat-form-field>
+						<input matInput placeholder="Designation" formControlName="designation">
+					</mat-form-field>
+				</div>
+			</div>
+		</form>
+		<div fxFlex="auto"></div>
+		<div class="button-row">
+		  <button mat-raised-button color="primary" *ngIf="partner.id">
+		  	<i class="fa fa-power-off"></i>
+		  	Active
+		  </button>
+		  <button mat-raised-button color="accent" *ngIf="partner.id">
+			<i class="fa fa-edit"></i>
+		  	Invoice
+		  </button>
+		  <button mat-raised-button color="warn" *ngIf="partner.id">
+		  	<i class="fa fa-usd"></i>
+		  	Sale
+		  </button>
+		</div>
+	</mat-card-header>
+	<mat-divider></mat-divider>
+	<mat-card-content *ngIf="partner.id">
+		<form [formGroup]="partnerAddressForm" class="box" fxLayout="row wrap" fxLayoutAlign="space-around stretch">
+			<div fxLayout="column" fxFlex="40">
+				<mat-label>Address</mat-label>
+				<mat-form-field>
+					<input matInput placeholder="Street 1..." formControlName="street1">	
+				</mat-form-field>
+				<mat-form-field>
+					<input matInput placeholder="Street 2..." formControlName="street2">	
+				</mat-form-field>
+				 <mat-form-field>
+					<input matInput placeholder="City" formControlName="city">	
+				</mat-form-field>
+				<mat-form-field>
+					<input matInput placeholder="State" formControlName="state">	
+				</mat-form-field> 
+				<mat-form-field>
+					<input matInput placeholder="Country" formControlName="country">	
+				</mat-form-field>
+				<mat-form-field>
+					<input matInput placeholder="Pincode" formControlName="street2">	
+				</mat-form-field>
+			</div>
+			<div fxLayout="column" fxFlex="40">
+				<mat-label></mat-label>
+				<mat-form-field  *ngIf="partnerType==='individual'">
+					<input matInput placeholder="Website" formControlName="website">	
+				</mat-form-field>
+				<mat-form-field>
+					<input matInput placeholder="Tags" formControlName="tags">	
+				</mat-form-field>
+				 <mat-form-field>
+					<input matInput placeholder="Phone" formControlName="phone">	
+				</mat-form-field>
+				<mat-form-field>
+					<input matInput placeholder="Mobile" formControlName="mobile">	
+				</mat-form-field> 
+				<mat-form-field>
+					<input matInput placeholder="Email" formControlName="email">	
+				</mat-form-field>
+				<mat-form-field>
+					<input matInput placeholder="Fax" formControlName="fax">	
+				</mat-form-field>
+				<mat-form-field>
+					<input matInput placeholder="Language" formControlName="language">	
+				</mat-form-field>
+			</div>
+		</form>
+		<form [formGroup]="partnerExtraInfoForm">
+			<mat-tab-group dynamicHeight *ngIf="partner.id">
+				<mat-tab label="Contacts & Addresses">
+					<app-address [addressOwner]="partner.id"></app-address>
+				</mat-tab>
+				<mat-tab label="Internal Notes">
+					<mat-form-field class="full-width">
+					    <textarea matInput placeholder="Internal Notes" cdkTextareaAutosize cdkAutosizeMinRows="2"
+	        			cdkAutosizeMaxRows="5" formControlName="internalNotes"></textarea>
+					</mat-form-field>
+					<button mat-raised-button color="primary" (click)="saveInternalNotes()">Save</button>
+				</mat-tab>
+				<mat-tab label="Sales & Purchases">
+					<div fxLayout="row wrap" fxLayoutAlign="space-around center" fxLayoutGap="32px">
+						<div fxFlex="auto">
+							<h2>Sales</h2>
+							<mat-checkbox labelPosition="before">Is a customer</mat-checkbox>	
+							<app-person-search></app-person-search>
+						</div>
+						<div fxFlex="auto">
+							<h2>Purchase</h2>
+							<mat-checkbox labelPosition="before">Is a vendor</mat-checkbox>	
+						</div>
+						<div fxFlex="auto">
+							<h2>Payments</h2>
+							<div class="button-row">
+								<button mat-button color="primary" routerLink="/bank/list-bank-accounts/partner/{{partner.id}}">Banks</button>
+								<!-- <button mat-button color="primary">Credit Cards</button> -->
+							</div>
+						</div>
+					</div>
+
+				</mat-tab>
+				<mat-tab label="Accounting">
+					<div fxLayout="row wrap" fxLayoutAlign="space-around center" fxLayoutGap="32px">
+						<div fxFlex="auto">
+							<h2>Sales</h2>
+							<app-payment-terms-search [paymentTermId]="partner.salesPaymentTermId" (selected)="salesPaymentTermSelected($event)"></app-payment-terms-search>
+						</div>
+						<div fxFlex="auto">
+							<h2>Purchase</h2>
+							<app-payment-terms-search [paymentTermId]="partner.purchasePaymentTermId" (selected)="purchasePaymentTermSelected($event)"></app-payment-terms-search>
+						</div>
+					</div>
+				</mat-tab>
+			</mat-tab-group>
+		</form>
+	</mat-card-content>
+</mat-card>

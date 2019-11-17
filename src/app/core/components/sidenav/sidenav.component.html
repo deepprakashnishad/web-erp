@@ -1,0 +1,39 @@
+<mat-drawer-container fxFlex="grow" class="example-container" hasBackdrop="false" autosize>
+  <mat-drawer #drawer [mode]="mobileQuery.matches ? 'over' : 'side'" [(opened)]="isOpen">
+      <!-- <mat-toolbar color="primary">
+        <mat-toolbar-row></mat-toolbar-row>
+      </mat-toolbar> -->
+      <div class="drawer-sidebar-container">
+        <div class="main-menu"><span class="link" [routerLink]="['accounts']">Dashboard</span></div>
+        <!-- Sales Section -->
+        <div class="main-menu"><span>Sales</span></div>
+        <div class="sub-menu"><span class="link" [routerLink]="['accounts']">Customer Invoices</span></div>
+        <div class="sub-menu"><span class="link" [routerLink]="['accounts']">Payments</span></div>
+        <div class="sub-menu"><span class="link" [routerLink]="['partner/index']">Customers</span></div>
+
+        <!-- [queryParams]="{type:'customer'}" -->
+        <div class="sub-menu"><span class="link" [routerLink]="['product/index']">Sellable Products</span></div>
+
+        <!-- Purchases Section -->
+        <div class="main-menu"><span>Purchases</span></div>
+        <div class="sub-menu"><span class="link" [routerLink]="['accounts']">Vendor Bills</span></div>
+        <div class="sub-menu"><span class="link" [routerLink]="['accounts']">Payments</span></div>
+        <div class="sub-menu"><span class="link" [routerLink]="['partner/partner']" [queryParams]="{type: 'vendor'}">Vendors</span></div>
+
+        <div class="main-menu"><span>Account Configuration</span></div>
+        <div class="sub-menu"><span class="link" [routerLink]="['accounts/payment-terms']">Payment Terms</span></div>
+        <div class="sub-menu"><span class="link" [routerLink]="['accounts/taxes']">Taxes</span></div>
+      </div>
+  </mat-drawer>
+  <mat-drawer-content fxLayout="column">
+    <mat-toolbar color="primary">
+      <mat-toolbar-row>
+        <span><button mat-icon-button (click)="drawer.toggle()"><mat-icon>menu</mat-icon></button></span>
+        {{title}}
+      </mat-toolbar-row>
+    </mat-toolbar>
+    <div class="container">
+      <router-outlet name="sidebar-content"></router-outlet>
+    </div>
+  </mat-drawer-content>
+</mat-drawer-container>

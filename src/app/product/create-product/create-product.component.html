@@ -1,0 +1,122 @@
+<mat-toolbar fxLayout="row">
+	<mat-label>Create New Product</mat-label>
+	<div fxFlex="auto"></div>
+	<div class="button-row">
+		<button mat-raised-button color="primary" (click)="saveProduct()">
+		  	<i class="fa fa-save"></i>
+		  	<span *ngIf="product.id">Update</span><span *ngIf="!product.id">Save</span>
+		  </button>
+		  <button mat-button>
+			<i class="fa fa-trash"></i>
+		  	Discard
+		  </button>
+	</div>
+</mat-toolbar>
+<mat-card>
+	<mat-card-header>
+		<form [formGroup]="productForm" fxLayout="row" fxLayoutAlign="start start" fxLayoutGap="10px">
+			<mat-card>
+				<img src="assets/images/blank-profile-picture_100X100.png">
+			</mat-card>
+			<div fxLayout="column" fxLayoutAlign="space-between start">
+				<mat-form-field class="title" fxFlexAlign="bottom" appearance="outline">
+					<mat-label>Name</mat-label>
+					<input matInput placeholder="Name" formControlName="name">
+				</mat-form-field>
+				<mat-checkbox formControlName="isSaleable" ngDefaultControl [(ngModel)]="product.isSaleable">Can be Sold</mat-checkbox>
+				<mat-checkbox formControlName="isPurchased" ngDefaultControl [(ngModel)]="product.isPurchased">Can be Purchased</mat-checkbox>
+			</div>
+		</form>
+		<div fxFlex="auto"></div>
+		<div class="button-row">
+		  <button mat-raised-button color="primary" *ngIf="product.id">
+		  	<i class="fa fa-power-off"></i>
+		  	Active
+		  </button>
+		  <button mat-raised-button color="warn" *ngIf="product.id">
+		  	<i class="fa fa-usd"></i>
+		  	Sales
+		  </button>
+		</div>
+	</mat-card-header>
+	<mat-divider></mat-divider>
+	<mat-card-content *ngIf="product.id">
+		<form [formGroup]="productExtraInfoForm">
+			<mat-tab-group dynamicHeight *ngIf="product.id">
+				<mat-tab label="General Information">
+					<div class="tab-content" fxLayout="row" fxLayoutAlign="space-between start">
+						<div fxLayout="column" fxFlex="45">
+							<mat-form-field>
+								<mat-label>Product Type</mat-label>
+								<mat-select formControlName="productType" [(ngModel)]="product.productType">
+									<mat-option value="consumable">Consumable</mat-option>
+									<mat-option value="service">Service</mat-option>
+								</mat-select>
+							</mat-form-field>
+							<mat-form-field>
+								<input matInput placeholder="Internal Reference" formControlName="internalReference">	
+							</mat-form-field>
+							<mat-form-field>
+								<input matInput placeholder="Barcode" formControlName="barcode">	
+							</mat-form-field>
+								<app-taxonomy-chip-input 
+									(selectedCategoriesModified)="selectedProductTaxonomyModified($event)"
+									[categories]="product.taxonomy"></app-taxonomy-chip-input>
+								<!-- <app-taxonomy-selector></app-taxonomy-selector>
+								<button mat-raised-button color="primary" routerLink="/product/category">Create Category</button> -->				
+						</div>
+						<div fxLayout="column" fxFlex="45">
+							<mat-form-field *ngIf="product.isSaleable">
+								<input matInput placeholder="Sale Price" formControlName="salePrice">	
+							</mat-form-field>
+							<mat-form-field *ngIf="product.isPurchased">
+								<input matInput placeholder="Cost Price" formControlName="costPrice">	
+							</mat-form-field>
+						</div>							
+					</div>
+				</mat-tab>
+				<mat-tab label="Sales" *ngIf="isSaleable">
+					<mat-form-field class="full-width">
+					    <textarea matInput placeholder="Internal Reference" cdkTextareaAutosize cdkAutosizeMinRows="2"
+	        			cdkAutosizeMaxRows="5" formControlName="internalReference"></textarea>
+					</mat-form-field>
+				</mat-tab>
+				<mat-tab label="Invoicing">
+					<div fxLayout="row wrap" fxLayoutAlign="space-around center" fxLayoutGap="32px">
+						<div fxLayout="column" fxFlex="45">
+							<app-search-tax-account 
+								[placeholder]="'Income Account'" 
+								[selectedTaxAccount]="product.incomeTaxAccount" 
+								(selected)="incomeTaxAccountSelected($event)"></app-search-tax-account>
+							<app-tax-chip-input 
+								[taxes]="product.customerTaxes" 
+								[placeholder]="'Customer Taxes'" 
+								(selectedTaxesModified)="customerTaxesModified($event)"></app-tax-chip-input>
+						</div>
+						<div fxLayout="column" fxFlex="45">
+							<app-search-tax-account 
+								[placeholder]="'Expense Account'" 
+								[selectedTaxAccount]="product.expenseTaxAccount" 
+								(selected)="expenseTaxAccountSelected($event)"></app-search-tax-account>
+							<app-tax-chip-input 
+								[taxes]="product.vendorTaxes" 
+								[placeholder]="'Vendor Taxes'" 
+								(selectedTaxesModified)="vendorTaxesModified($event)"></app-tax-chip-input>
+						</div>
+					</div>
+					<h4>Invoicing Policy</h4>
+					<mat-radio-group [(ngModel)]="product.invoicingPolicy" fxLayout="row" formControlName="invoicingPolicy">
+						<mat-radio-button value="orderedQuantities">Ordered Quantities</mat-radio-button>
+						<mat-radio-button value="deliveredQuantities">Delivered Quantities</mat-radio-button>
+					</mat-radio-group>
+				</mat-tab>
+				<mat-tab label="Notes">
+					<mat-form-field class="full-width">
+					    <textarea matInput placeholder="Internal Notes" cdkTextareaAutosize cdkAutosizeMinRows="2"
+	        			cdkAutosizeMaxRows="5" formControlName="internalNotes"></textarea>
+					</mat-form-field>
+				</mat-tab>
+			</mat-tab-group>
+		</form>
+	</mat-card-content>
+</mat-card>

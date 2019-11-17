@@ -1,0 +1,31 @@
+<div fxLayout="row">
+	<mat-form-field class="full-width">
+		<mat-chip-list #categoryList>
+			<mat-chip
+			*ngFor="let category of categories"
+			[selectable]="false"
+			removable="true"
+			(removed)="remove(category)">
+			{{category}}
+			<mat-icon matChipRemove>cancel</mat-icon>
+			</mat-chip>
+		</mat-chip-list>
+		<input
+		matInput
+			[placeholder]="placeholder"
+			#categoryInput
+			[formControl]="categoryControl"
+			[matAutocomplete]="categoryAuto"
+			[matChipInputFor]="categoryList"
+			[matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+			[matChipInputAddOnBlur]="true"
+			(focus)="onFocus()" />
+		
+		<mat-autocomplete #categoryAuto="matAutocomplete" (optionSelected)="selected($event)">
+			<mat-option *ngFor="let category of categoryFilteredList | async" [value]="category">{{category}}</mat-option>
+		</mat-autocomplete>
+	</mat-form-field>
+	<button mat-icon-button (click)="openTaxonomySelectorDialog()">
+		<mat-icon><i class="fa fa-external-link" aria-hidden="true"></i></mat-icon>
+	</button>
+</div>

@@ -1,0 +1,40 @@
+<div class="card container">
+	<div class="card-body">
+		<div *ngIf="errors.length" class="alert alert-danger">
+	      <ul>
+	        <li *ngFor="let error of errors">{{error}}</li>
+	      </ul>
+	    </div>
+		<form class="row" [formGroup]="profileForm">
+			<mat-form-field class="col" appearance="outline">
+				<mat-label>Name*</mat-label>
+				<input matInput formControlName="name" autocomplete="name">
+			</mat-form-field>
+			<mat-form-field class="col" appearance="outline">
+				<mat-label>Mobile*</mat-label>
+				<mat-hint align="end">{{input.value?.length || 0}}/10</mat-hint>
+				<input matInput #input maxlength="10" pattern="[789][0-9]{9}" autocomplete="tel" formControlName="mobile">
+			</mat-form-field>
+			<mat-form-field class="col" appearance="outline">
+				<mat-label>Email*</mat-label>
+				<input matInput type="email" autocomplete="email" formControlName="email">
+			</mat-form-field>
+			<mat-form-field class="col" appearance="outline">
+				<mat-label>Status</mat-label>
+				<input matInput formControlName="status">
+			</mat-form-field>
+			<mat-form-field class="col-sm-3" appearance="outline">
+				<mat-label>Role</mat-label>
+				<input matInput formControlName="role">
+			</mat-form-field>
+			<div class="button-row">
+				<button mat-raised-button color="primary" (click)="update()">Save</button>
+			</div>
+		</form>
+
+		<h5>Available Permissions</h5>
+		<ul>
+			<li *ngFor="let resource of resources">{{resource}}</li>
+		</ul>
+	</div>
+</div>

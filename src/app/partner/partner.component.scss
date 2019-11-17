@@ -1,0 +1,16 @@
+mat-card-content{
+	margin-top: 10px;
+}
+.partner-container{
+	padding: 10px;
+	border: 1px solid;
+	border-radius: 5px;
+	width: 20%;
+	margin-top: 10px;
+	img{
+		width: 20%;
+		object-fit: contain;
+	}
+
+	cursor: pointer;
+}

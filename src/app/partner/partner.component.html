@@ -1,0 +1,29 @@
+<mat-toolbar>
+	<mat-toolbar-row>Customers</mat-toolbar-row>
+</mat-toolbar>
+<mat-card>
+	<mat-card-header>
+		<button mat-raised-button color="primary" [routerLink]="['/partner/create']">Create</button>
+	</mat-card-header>
+	<mat-card-content>
+		<mat-divider></mat-divider>
+		<div fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="0.1%" fxLayoutAlign="space-around center">
+			<h3 *ngIf="partners.length===0">No partner found. Create new partner by clicking 'Create' button</h3>
+			<div 
+				*ngFor="let partner of partners; index as i" 
+				fxLayout="row wrap"
+				fxLayoutGap="2%"
+				class="partner-container" routerLink='/partner/update/{{partner.id}}'>
+					<img src="assets/images/blank-profile-picture_100X100.png"/>
+					<div fxLayout="column" fxLayoutAlign="start start">
+						<h4>{{partner.name}}</h4>
+						<div>
+							<span *ngIf="partner.city!==undefined && partner.city!==''">{{partner.city}}</span>
+							<span 
+								*ngIf="partner.city!==undefined && partner.city !== '' && partner.state != undefined && partner.state != ''">, </span><span *ngIf="partner.state != '' && partner.state != undefined">{{partner.state}}</span>
+						</div>
+					</div>
+			</div>
+		</div>		
+	</mat-card-content>
+</mat-card>

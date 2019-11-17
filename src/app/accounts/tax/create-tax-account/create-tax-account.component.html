@@ -1,0 +1,87 @@
+<div fxLayout="row" fxLayoutGap="16px">
+  <mat-card fxFlex="50%">
+    <mat-card-header><mat-card-title>Open: Tax Account</mat-card-title></mat-card-header>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <form [formGroup]="taxAccountForm" fxLayout="column">
+        <mat-form-field>
+            <mat-label>Code</mat-label>
+            <input matInput type="string" placeholder="Code" formControlName="code">
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Name</mat-label>
+            <input matInput type="string" placeholder="Name" formControlName="name">
+        </mat-form-field>
+        <mat-form-field>
+          <mat-label>Type</mat-label>
+          <mat-select [(ngModel)]="taxAccount.type" formControlName="type">
+            <mat-option value="Receivable">Receivable</mat-option>
+            <mat-option value="Payable">Payable</mat-option>
+            <mat-option value="BanknCash">Bank and Cash</mat-option>
+            <mat-option value="creditCard">Credit Card</mat-option>
+            <mat-option value="currentAssets">Current Assets</mat-option>
+            <mat-option value="nonCurrentAssets">Non Current Assets</mat-option>
+            <mat-option value="prePayments">Pre-Payments</mat-option>
+            <mat-option value="fixedAssets">Fixed Assets</mat-option>
+            <mat-option value="currentLiabilities">Current Liabilities</mat-option>
+            <mat-option value="nonCurrentLiabilities"></mat-option>
+            <mat-option value="equity">Equity</mat-option>
+            <mat-option value="currentYearEarnings">Current Year Earnings</mat-option>
+            <mat-option value="otherIncome">Other Income</mat-option>
+            <mat-option value="income">Income</mat-option>
+            <mat-option value="depreciation">Depriciation</mat-option>
+            <mat-option value="expenses">Expenses</mat-option>
+            <mat-option value="costOfRevenue">Cost of Revenue</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <app-tax-chip-input (selectedTaxesModified)="updateDefaultTaxes($event)"></app-tax-chip-input>
+        <app-tag-chip-input [type]="'tax_account'" (selectedTagsModified)="updateDefaultTags($event)"></app-tag-chip-input>
+        <mat-checkbox formControlName="allowReconciliation" ngDefaultControl labelPosition="before">Allow Reconciliation</mat-checkbox>
+        <mat-checkbox formControlName="deprecated" ngDefaultControl labelPosition="before">Deprecated</mat-checkbox>
+      </form>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="saveTaxAccount()">Save</button>
+      <button mat-raised-button (click)="dialogRef.close()">Discard</button>
+    </mat-card-actions>
+  </mat-card>
+  <div class="guide">
+    <h4 class="title">How account type affects your reports?</h4>
+    <div fxLayout="row" fxLayoutGap="12px">
+      <div fxLayout="column" fxLayoutAlign="start stretch" fxFlex="50%" fxLayoutGap="12px">
+        <mat-label class="title">Profit &amp; Loss</mat-label>
+        <div>Income</div>
+        <div>Minimum Cost of Revenue</div>
+        <div class="between-two-lines">GROSS PROFIT</div>
+        <div>Plus other income</div> 
+        <div>Minus Expenses</div>
+        <div>Expenses</div>
+        <div>Depreciation</div>
+        <div class="between-two-lines">
+          NET PROFIT
+        </div>
+        <span class="net-profit-pointer">
+            <svg pointer-events="none" overflow="auto" width="712.5" height="265" viewBox="-4 -4 712.5 265" style="position: relative; top: -4px; left: -4px; overflow: auto; visibility: visible; width: 400.5px; height: 265px;"><defs><marker id="arrow" markerWidth="70" markerHeight="70" refX="10" refY="6" orient="auto"><path d="M2,1 L2,12 L10,6 L2,1" stroke="rgb(173,216,230)" fill="rgb(173,216,230)"></path></marker></defs><path pointer-events="visiblePainted" shape-rendering="auto" d="M 150 -110 q 270 100 150 150 t 160 120" fill="none" stroke-dasharray="8,3" stroke="rgb(173,216,230)" stroke-linecap="butt" stroke-width="4" stroke-opacity="1" stroke-linejoin="round" transform="matrix(1,0,0,1,0,0)" fill-opacity="1" style="marker-end: url(#arrow);"></path></svg>
+        </span>
+      </div>
+      <div fxLayout="column" fxLayoutAlign="start stretch" fxFlex="grow" fxLayoutGap="12px">
+        <mat-label class="title">Balance Sheet</mat-label>
+        <div>Current Assets</div>
+        <div>Recievable Payments</div>
+        <div>Prepayments</div>
+        <div>Plus Bank</div>
+        <div>Plus Fixed Assets</div>
+        <div>Plus Non-Current Assets</div>
+        <div class="between-two-lines">TOTAL ASSETS</div>
+        <div>Current Liabilities</div>
+        <div>Minus Credit Card Accounts</div>
+        <div>Minus Payable Accounts</div>
+        <div>Minus Non-Current Liabilities</div>
+        <div class="between-two-lines">NET ASSETS</div>
+        Equity
+        Plus Net Profit
+        <div class="between-two-lines">TOTAL EQUITY</div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+<mat-toolbar>
+	<mat-toolbar-row>Banks</mat-toolbar-row>
+</mat-toolbar>
+<mat-card>
+	<mat-card-header>
+		<button mat-raised-button color="primary" [routerLink]="['/bank/create']">Create</button>
+	</mat-card-header>
+	<mat-card-content>
+		<mat-divider></mat-divider>
+		<div *ngIf="banks.length===0">No bank found</div>
+		<div fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="0.1%" fxLayoutAlign="space-around center">
+			<div 
+				*ngFor="let bank of banks; index as i" 
+				fxLayout="row wrap"
+				fxLayoutGap="2%"
+				class="bank-container" routerLink='/bank/update/{{bank.ifsc}}'>
+					<div fxLayout="column" fxLayoutAlign="start start">
+						<h4>{{bank.name}}</h4>
+						<div>{{bank.ifsc}}</div>
+						<div>
+							<span *ngIf="bank.city!==undefined && bank.city!==''">{{bank.city}}</span>
+							<span 
+								*ngIf="bank.city!==undefined && bank.city !== '' && bank.state != undefined && bank.state != ''">, </span><span *ngIf="bank.state != '' && bank.state != undefined">{{bank.state}}</span>
+						</div>
+						<div class="button-row">
+							<button mat-raised-button color="warn" (click)="delete(bank, i)">Delete</button>
+						</div>
+					</div>
+			</div>
+		</div>		
+	</mat-card-content>
+</mat-card>

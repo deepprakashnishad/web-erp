@@ -1,0 +1,38 @@
+<button mat-raised-button color="primary" (click)="openAddEditCategoryDialog(null, 'add')">Add New Department</button>
+<mat-tree [dataSource]="dataSource" [treeControl]="treeControl">
+<mat-tree-node *matTreeNodeDef="let node" matTreeNodeToggle matTreeNodePadding>
+    <button mat-icon-button disabled [attr.aria-label]="'toggle ' + node.title"></button>
+    {{node.title}}
+    <span class="controlContainer">
+	    <button mat-icon-button (click)="openAddEditCategoryDialog(node, 'add')" matTooltip="Insert">
+	    	<mat-icon>add</mat-icon>
+	    </button>
+	    <!-- <button mat-icon-button (click)="openAddEditCategoryDialog(node, 'edit')" matTooltip="Edit">
+	    	<mat-icon>edit</mat-icon>
+	    </button> -->
+	    <button mat-icon-button (click)="deleteCategoryNode(node)" matTooltip="Delete">
+	    	<mat-icon>delete</mat-icon>
+	    </button>
+    </span>
+</mat-tree-node>
+<mat-tree-node *matTreeNodeDef="let node;when: hasChild" matTreeNodePadding>
+    <button mat-icon-button matTreeNodeToggle
+            [attr.aria-label]="'toggle ' + node.title">
+      <mat-icon class="mat-icon-rtl-mirror">
+        {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+      </mat-icon>
+    </button>
+    {{node.title}}
+    <span class="controlContainer">
+	    <button mat-icon-button (click)="openAddEditCategoryDialog(node, 'add')" matTooltip="Insert">
+	    	<mat-icon>add</mat-icon>
+	    </button>
+	    <!-- <button mat-icon-button (click)="openAddEditCategoryDialog(node, 'edit')" matTooltip="Edit">
+	    	<mat-icon>edit</mat-icon>
+	    </button> -->
+	    <button mat-icon-button (click)="deleteCategoryNode(node)" matTooltip="Delete">
+	    	<mat-icon>delete</mat-icon>
+	    </button>
+    </span>
+  </mat-tree-node>
+</mat-tree>	

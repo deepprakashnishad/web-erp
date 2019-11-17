@@ -1,0 +1,31 @@
+<div fxLayout="row">
+  <mat-form-field class="full-width">
+    <mat-chip-list #taxList>
+        <mat-chip
+          *ngFor="let tax of taxes"
+          [selectable]="false"
+          removable="true"
+          (removed)="remove(tax)">
+          {{tax.name}}
+          <mat-icon matChipRemove>cancel</mat-icon>
+        </mat-chip>
+      </mat-chip-list>
+    <input
+      matInput
+        [placeholder]="placeholder"
+        #taxInput
+        [formControl]="taxControl"
+        [matAutocomplete]="taxAuto"
+        [matChipInputFor]="taxList"
+        [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+        [matChipInputAddOnBlur]="true"
+        (focus)="onFocus()" />
+      
+    <mat-autocomplete #taxAuto="matAutocomplete" (optionSelected)="selected($event)">
+        <mat-option *ngFor="let tax of taxFilteredList | async" [value]="tax">{{tax.name}}</mat-option>
+    </mat-autocomplete>
+  </mat-form-field>
+  <button mat-icon-button routerLink="/accounts/taxes/create">
+    <mat-icon><i class="fa fa-external-link" aria-hidden="true"></i></mat-icon>
+  </button>
+</div>

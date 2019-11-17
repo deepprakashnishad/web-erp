@@ -1,0 +1,22 @@
+<mat-card>
+  <mat-card-header><mat-card-title>Tax Group</mat-card-title></mat-card-header>
+  <mat-divider></mat-divider>
+  <mat-card-content>
+    <form [formGroup]="taxGroupForm">
+      <div fxLayout="row" fxLayoutAlign="space-around start" fxLayoutGap="16px" >
+        <mat-form-field fxFlex="auto">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" placeholder="Name"/>
+        </mat-form-field>
+        <mat-form-field fxFlex="20">
+          <mat-label>Sequence</mat-label>
+          <input matInput formControlName="sequence" type="number" placeholder="Sequence"/>
+        </mat-form-field>
+      </div>
+    </form>
+  </mat-card-content>
+  <mat-card-actions>
+    <button mat-raised-button color="primary" (click)="save()" [disabled]="taxGroupForm.invalid">Save</button>
+    <button mat-raised-button (click)="discard()">Discard</button>
+  </mat-card-actions>
+</mat-card>

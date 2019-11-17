@@ -1,0 +1,32 @@
+<div class="container">
+	<div class="row mat-elevation-z8">
+		<div class="col-md-6">
+			<app-person-search (personSelected)="personSelected($event)" [selectedPerson]="selectedPerson"></app-person-search>
+		</div>
+		<div class="col-md-6" style="padding-top: 10px">
+			<button mat-raised-button color="primary" matTooltip="Add Person" (click)="onAddClick()">Add New Member</button>
+		</div>
+	</div>
+	<div class="row mat-elevation-z6" *ngIf="selectedPerson" style="padding-top: 20px">
+		<div class="col">
+			<h5>Mobile</h5>
+			<h4>{{selectedPerson.mobile}}</h4>
+		</div>
+		<div class="col">
+			<h5>Email</h5>
+			<h4>{{selectedPerson.email}}</h4>
+		</div>
+		<div class="col">
+			<h5>Role</h5>
+			<h4>{{selectedPerson.role.name}}</h4>
+		</div>
+		<div class="col-md-2">
+			<button mat-icon-button color="primary" matTooltip="Edit Person" (click)="onEditClick()">
+				<mat-icon aria-label="Edit">edit</mat-icon>
+			</button>
+		</div>
+		<div class="col-md-12">
+			<app-view-permissions [permissions]="selectedPerson.permissions"></app-view-permissions>
+		</div>
+	</div>
+</div>

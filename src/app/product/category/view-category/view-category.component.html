@@ -1,0 +1,22 @@
+<div fxLayout="column" fxLayoutGap="10px">
+	<mat-form-field appearance="outline">
+		<mat-label>Filter</mat-label>
+		<input class="full-width" matInput type="text" [(ngModel)]="filterStr">
+		<mat-hint>Type category to filter</mat-hint>		
+	</mat-form-field>
+	<button mat-raised-button color="primary" (click)="openAddEditCategoryDialog(category)" *ngIf="isAddPermitted">Add New Category</button>
+	<h5>Available Categories</h5>
+	<ul>
+		<li *ngFor="let category of categories | myfilter:['title']:filterStr:true" matTooltipPosition="left">
+			{{category.title}}
+			<span *ngIf="isEditPermitted">
+				<button mat-icon-button (click)="openAddEditCategoryDialog(category)">
+					<mat-icon>edit</mat-icon>
+				</button>
+				<button mat-icon-button (click)="deleteCategory(category)">
+					<mat-icon>delete</mat-icon>
+				</button>
+			</span>
+		</li>
+	</ul>
+</div>

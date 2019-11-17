@@ -1,0 +1,118 @@
+<div class="container">
+  <mat-card>
+    <mat-car-header>
+      <mat-card-title>Sign In</mat-card-title>
+    </mat-car-header>
+    <mat-card-content>
+      <form [formGroup]="loginForm" class="form-container">
+        <mat-form-field>
+          <input type="text" id="inputUsername" formControlName="inputUsername" class="form-control" matInput autocomplete="">
+          <mat-label for="inputUsername" class="font-weight-light"><mat-icon>person</mat-icon> Username</mat-label>
+        </mat-form-field>
+
+        <mat-form-field>
+          <input type="text" id="inputPassword" formControlName="inputPassword" [type]="passwordOrText" class="form-control" matInput autocomplete="">
+          <button mat-icon-button matSuffix aria-label="Show Password" (click)="onToggleShowPassword()">
+            <mat-icon *ngIf="showPassword"><i class="fa fa-eye fa-lg" *ngIf="showPassword" aria-hidden="true"></i></mat-icon>
+            <mat-icon *ngIf="!showPassword"><i class="fa fa-eye-slash fa-lg" *ngIf="!showPassword" aria-hidden="true"></i></mat-icon>
+          </button>
+          <mat-label for="inputPassword" class="font-weight-light"><mat-icon>lock</mat-icon> Password</mat-label>
+        </mat-form-field>
+
+        <mat-checkbox formControlName="inputRememberMe" ngDefaultControl>Remember Me</mat-checkbox>
+        <button mat-raised-button color="primary" [disabled]="loginForm.invalid" (click)="login();">Login</button>
+        <!-- <div class="text-center py-4 mt-3">
+          <button class="btn btn-cyan waves-light" type="reset"  [disabled]="loginForm.invalid" color="green" (click)="login();" mdbWavesEffect>Login</button>
+        </div> -->
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>
+<!-- <div class="card container">
+  <div class="card-body">
+    <div *ngIf="errors.length" class="alert alert-danger">
+      <ul>
+        <li *ngFor="let error of errors">{{error}}</li>
+      </ul>
+    </div>
+    <mat-tab-group mat-stretch-tabs dynamicHeight>
+      <mat-tab label="Existing User? Login">
+        <form [formGroup]="loginForm">
+          <p class="h4 text-center py-4">Sign In</p>
+          <div class="md-form">
+            <i class="fa fa-user prefix grey-text"></i>
+            <input type="text" id="inputUsername" formControlName="inputUsername" class="form-control" mdbInputDirective>
+            <label for="inputUsername" class="font-weight-light">Username</label>
+          </div>
+
+          <div class="md-form">
+            <i class="fa fa-lock prefix grey-text"></i>
+            <input type="password" id="inputPassword" formControlName="inputPassword" class="form-control"
+              mdbInputDirective>
+            <label for="inputPass
+            word" class="font-weight-light">Password</label>
+          </div>
+          <mat-checkbox formControlName="inputRememberMe" ngDefaultControl>Remember Me</mat-checkbox>
+          <div class="text-center py-4 mt-3">
+            <button class="btn btn-cyan waves-light" type="reset"  [disabled]="loginForm.invalid" color="green" (click)="login();" mdbWavesEffect>Login</button>
+          </div>
+        </form>
+      </mat-tab>
+      <mat-tab label="New User? Sign Up">
+        <form [formGroup]="cardForm">
+          <p class="h4 text-center py-4">Sign up</p>
+
+          <div class="md-form">
+            <i class="fa fa-user prefix grey-text"></i>
+            <input type="text" id="materialFormCardUsernameEx" formControlName="materialFormCardUsernameEx" class="form-control" mdbInputDirective>
+            <label for="materialFormCardUsernameEx" class="font-weight-light">Username</label>
+          </div>
+
+          <div class="md-form">
+            <i class="fa fa-user prefix grey-text"></i>
+            <input type="text" id="materialFormCardNameEx" formControlName="materialFormCardNameEx" class="form-control" mdbInputDirective>
+            <label for="materialFormCardNameEx" class="font-weight-light">Your name</label>
+          </div>
+
+          <div class="md-form">
+            <i class="fa fa-envelope prefix grey-text"></i>
+            <input type="email" id="materialFormCardEmailEx" formControlName="materialFormCardEmailEx" class="form-control" mdbInputDirective>
+            <label for="materialFormCardEmailEx" class="font-weight-light">Your email</label>
+          </div>
+
+          <div class="md-form">
+            <i class="fa fa-mobile prefix grey-text"></i>
+            <input type="text" id="materialFormCardMobile" formControlName="materialFormCardMobile" class="form-control" mdbInputDirective>
+            <label for="materialFormCardMobile" class="font-weight-light">Mobile</label>
+          </div>
+
+          <div class="md-form">
+            <i class="fa fa-lock prefix grey-text"></i>
+            <input [type]="passwordOrText" id="materialFormCardPasswordEx" formControlName="materialFormCardPasswordEx" class="form-control"
+              mdbInputDirective>
+            <label for="materialFormCardPasswordEx" class="font-weight-light">Your password</label>
+            
+          </div>
+
+          <div class="md-form">
+            <input type="checkbox" [checked]="!isPassword" (change)="onToggleShowPassword()" /> Show Password
+          </div>
+
+          <div class="md-form">
+            <i class="fa fa-lock prefix grey-text"></i>
+            <input type="password" id="materialFormCardConfirmPass" formControlName="materialFormCardConfirmPass" class="form-control"
+              mdbInputDirective>
+            <label for="materialFormCardConfirmPass" class="font-weight-light">Confirm password</label>
+            <div *ngIf="cardForm.errors?.passwordMismatched && (cardForm.touched || cardForm.dirty)" class="cross-validation-error-message alert alert-danger">
+              Passwords do not match
+            </div>
+          </div>
+
+          <div class="text-center py-4 mt-3">
+            <button class="btn btn-cyan waves-light" type="reset" [disabled]="cardForm.invalid" color="green" (click)="onSubmit();" mdbWavesEffect>Register</button>
+          </div>
+        </form>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div> -->

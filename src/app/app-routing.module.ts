@@ -29,6 +29,13 @@ const routes: Routes = [
 		data:{title: 'Accounts Dashboard', permissions: ['UPDATE_ACCOUNTS_CONFIG']}
 	},
 
+	{
+		path: 'invoice', 
+		loadChildren: ()=>import('./invoice/invoice.module').then(m=>m.InvoiceModule), 
+		canLoad: [AuthGuardService],
+		data:{title: 'Invoice Dashboard', permissions: ['CREATE_EDIT_INVOICE']}
+	},
+
 	{path: 'resource', loadChildren: './permission/permission.module#PermissionModule', canLoad: [AuthGuardService],
 		data:{title: 'Resource', permissions: ['CREATE_PERMISSION', 'UPDATE_PERMISSION', 'DELETE_PERMISSION']}},	
 

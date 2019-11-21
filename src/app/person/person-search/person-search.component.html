@@ -2,8 +2,18 @@
 	<div fxFlex>
 		<form>
 			<mat-form-field>
-			  <input type="text" placeholder="Select Person" matInput [formControl]="personControl" [matAutocomplete]="personAuto" (focus)="onFocus()">
+			  <input 
+				  type="text" 
+				  [placeholder]="placeholder" 
+				  matInput 
+				  [formControl]="personControl" 
+				  [matAutocomplete]="personAuto" 
+				  (focus)="onFocus()"/>
+
 			  <mat-hint>Type person name, mobile or email</mat-hint>
+			  <button mat-button *ngIf="selectedPerson" matSuffix mat-icon-button aria-label="Clear" (click)="clearSelection()">
+				<mat-icon>close</mat-icon>
+			  </button>
 			</mat-form-field>
 
 			<mat-autocomplete #personAuto="matAutocomplete" 

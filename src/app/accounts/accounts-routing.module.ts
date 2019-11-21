@@ -6,6 +6,8 @@ import { PaymentTermsComponent } from './payment-terms/payment-terms.component';
 import {CreatePaymentTermComponent} from './payment-terms/create-payment-term/create-payment-term.component';
 import { CreateTaxComponent } from './tax/create-tax/create-tax.component';
 import { TaxComponent } from './tax/tax.component';
+import { FiscalPositionComponent } from './fiscal-position/fiscal-position.component';
+import { CreateEditFiscalPositionComponent } from './fiscal-position/create-edit-fiscal-position/create-edit-fiscal-position.component';
 
 const accountRoutes: Routes = [
 	{ 
@@ -81,6 +83,38 @@ const accountRoutes: Routes = [
 				path: "",
 				component: CreateTaxComponent,
 				data:{title: 'Update Tax'},
+				outlet: "sidebar-content",
+			}
+		]
+	},{
+		path: 'fiscal-position',
+		children:[
+			{
+				path: "",
+				component: FiscalPositionComponent,
+				data:{title: 'Fiscal Position'},
+				outlet: "sidebar-content",
+			}
+		]
+	},
+	{
+		path: 'fiscal-position/create',
+		children:[
+			{
+				path: "",
+				component: CreateEditFiscalPositionComponent,
+				data:{title: 'Fiscal Position'},
+				outlet: "sidebar-content",
+			}
+		]
+	},
+	{
+		path: 'fiscal-position/update/:id',
+		children:[
+			{
+				path: "",
+				component: CreateEditFiscalPositionComponent,
+				data:{title: 'Fiscal Position'},
 				outlet: "sidebar-content",
 			}
 		]

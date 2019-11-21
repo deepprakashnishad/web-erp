@@ -1,29 +1,33 @@
 <mat-drawer-container fxFlex="grow" class="example-container" hasBackdrop="false" autosize>
   <mat-drawer #drawer [mode]="mobileQuery.matches ? 'over' : 'side'" [(opened)]="isOpen">
-      <!-- <mat-toolbar color="primary">
+      <mat-toolbar color="primary">
         <mat-toolbar-row></mat-toolbar-row>
-      </mat-toolbar> -->
-      <div class="drawer-sidebar-container">
-        <div class="main-menu"><span class="link" [routerLink]="['accounts']">Dashboard</span></div>
-        <!-- Sales Section -->
-        <div class="main-menu"><span>Sales</span></div>
-        <div class="sub-menu"><span class="link" [routerLink]="['accounts']">Customer Invoices</span></div>
-        <div class="sub-menu"><span class="link" [routerLink]="['accounts']">Payments</span></div>
-        <div class="sub-menu"><span class="link" [routerLink]="['partner/index']">Customers</span></div>
-
-        <!-- [queryParams]="{type:'customer'}" -->
-        <div class="sub-menu"><span class="link" [routerLink]="['product/index']">Sellable Products</span></div>
-
-        <!-- Purchases Section -->
-        <div class="main-menu"><span>Purchases</span></div>
-        <div class="sub-menu"><span class="link" [routerLink]="['accounts']">Vendor Bills</span></div>
-        <div class="sub-menu"><span class="link" [routerLink]="['accounts']">Payments</span></div>
-        <div class="sub-menu"><span class="link" [routerLink]="['partner/partner']" [queryParams]="{type: 'vendor'}">Vendors</span></div>
-
-        <div class="main-menu"><span>Account Configuration</span></div>
-        <div class="sub-menu"><span class="link" [routerLink]="['accounts/payment-terms']">Payment Terms</span></div>
-        <div class="sub-menu"><span class="link" [routerLink]="['accounts/taxes']">Taxes</span></div>
-      </div>
+      </mat-toolbar>
+      <mat-list>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>Profile</mat-expansion-panel-header>
+        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/accounts']">Dashboard</span></div></mat-list-item>
+      </mat-expansion-panel>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>Sales</mat-expansion-panel-header>
+        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/invoice/create']">Customer Invoices</span></div></mat-list-item>
+        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/accounts']">Payments</span></div></mat-list-item>
+        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/partner/index']">Customers</span></div></mat-list-item>
+        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/product/index']">Sellable Products</span></div></mat-list-item>
+      </mat-expansion-panel>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>Purchases</mat-expansion-panel-header>
+        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/accounts']">Vendor Bills</span></div></mat-list-item>
+        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/accounts']">Payments</span></div></mat-list-item>
+        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/partner/partner']" [queryParams]="{type: 'vendor'}">Vendors</span></div></mat-list-item>
+      </mat-expansion-panel>
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>Account Configuration</mat-expansion-panel-header>
+        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/accounts/payment-terms']">Payment Terms</span></div></mat-list-item>
+        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/accounts/taxes']">Taxes</span></div></mat-list-item>
+        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/accounts/fiscal-position']">Fiscal Position</span></div></mat-list-item>
+      </mat-expansion-panel>
+    </mat-list>
   </mat-drawer>
   <mat-drawer-content fxLayout="column">
     <mat-toolbar color="primary">

@@ -9,6 +9,9 @@ import { Tax } from './tax/tax';
 import { TaxAccount } from './tax/tax-account';
 import { TaxGroup } from './tax/tax-group';
 import { NotifierService } from 'angular-notifier';
+import { FiscalPosition } from './fiscal-position/fiscal-position';
+import { TaxMap } from './tax-map';
+import { TaxAccountMap } from './tax-account-map';
 
 
 @Injectable({
@@ -21,6 +24,7 @@ export class AccountsService {
   private taxUrl: string;
   private taxAccountUrl: string;
   private taxGroupUrl: string;
+  private fiscalPositionUrl: string;
 
   constructor(
   	@Inject(APP_CONFIG) config: IAppConfig,
@@ -31,6 +35,7 @@ export class AccountsService {
      this.taxUrl = this.accountUrl + '/Tax';
      this.taxAccountUrl = this.accountUrl + '/tax-accounts';
      this.taxGroupUrl = this.accountUrl + '/tax-groups';
+     this.fiscalPositionUrl = this.accountUrl + '/fiscal-position';
   }
 
   getPaymentTerms(criteria?: any): Observable<Array<PaymentTerm>> {
@@ -159,6 +164,49 @@ export class AccountsService {
     .pipe(
        retry(2),
        catchError(this.handleError('Delete Tax Group', null)));
+  }
+
+  getFiscalPositions(): Observable<Array<FiscalPosition>>{
+    return this.http.get<Array<FiscalPosition>>(this.fiscalPositionUrl).pipe(
+      retry(2),
+      catchError(this.handleError('Get fiscal positions', null)));
+  }
+
+  addFiscalPosition(fiscalPosition): Observable<FiscalPosition> {
+    return this.http.post<FiscalPosition>(this.fiscalPositionUrl, fiscalPosition)
+    .pipe(
+        retry(2),
+        catchError(this.handleError('Add fiscal positions', null))
+      )
+  }
+
+  updateFiscalPosition(fiscalPosition): Observable<FiscalPosition> {
+    return this.http.put<TaxGroup>(this.fiscalPositionUrl, fiscalPosition)
+      .pipe(
+        retry(2),
+        catchError(this.handleError('Update fiscal positions', null))
+      )
+  }
+
+  deleteFiscalPositions(id): Observable<FiscalPosition> {
+    return this.http.delete<FiscalPosition>(this.fiscalPositionUrl +'/'+ id)
+   .pipe(
+      retry(2),
+      catchError(this.handleError('Delete fiscal positions', null)));
+  }
+
+  getTaxMapFromIdMap(arrTaxMap: Array<TaxMap>): Observable<Array<TaxMap>>{
+    return this.http.post<Array<TaxMap>>(this.taxUrl +`/getTaxesByIds`, arrTaxMap)
+    .pipe(
+      retry(2),
+      catchError(this.handleError('Get tax map', null)));
+  }
+
+  getTaxAccountMapFromIdMap(arrTaxAccountMap: Array<TaxAccountMap>): Observable<Array<TaxAccountMap>>{
+    return this.http.post<Array<TaxMap>>(this.taxAccountUrl +`/getTaxAccountsByIds`, arrTaxAccountMap)
+    .pipe(
+      retry(2),
+      catchError(this.handleError('Get tax account map', null)));
   }
 
   private handleError<T> (operation = 'operation', result?: T) {

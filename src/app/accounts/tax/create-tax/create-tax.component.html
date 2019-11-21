@@ -36,19 +36,19 @@
                         <div fxLayout="column" fxFlex="45%">
                             <mat-form-field>
                                 <mat-label>Tax Computation</mat-label>
-                                <mat-select [(ngModel)]="tax.taxComputation" formControlName="taxComputation">
+                                <mat-select [(ngModel)]="tax.computation" formControlName="computation">
                                     <mat-option value="groupOfTaxes">Group of taxes</mat-option>
                                     <mat-option value="fixed">Fixed</mat-option>
                                     <mat-option value="pricePercentage">Percentage of price</mat-option>
                                     <mat-option value="pricePercentageTaxIncluded">Percentage of price tax included</mat-option>
                                 </mat-select>
                             </mat-form-field>
-                            <mat-form-field *ngIf="tax.taxComputation!=='groupOfTaxes'">
+                            <mat-form-field *ngIf="!tax.computation.match('groupOfTaxes')">
                                 <mat-label>Value</mat-label>
                                 <input matInput type="number" placeholder="Value" formControlName="value">
                             </mat-form-field>
                         </div>
-                        <div fxLayout="column" fxFlex="45%" *ngIf="tax.taxComputation!=='groupOfTaxes'">
+                        <div fxLayout="column" fxFlex="45%" *ngIf="!tax.computation.match('groupOfTaxes')">
                                 <app-search-tax-account 
                                     (selected)="taxAccountSelected($event)" 
                                     [selectedTaxAccount]="tax.taxAccount"></app-search-tax-account>
@@ -62,7 +62,7 @@
                 <mat-tab label="Advanced Options">
                     <div fxLayout="row" fxLayoutGap="16px" fxLayoutAlign="space-between">
                         <div fxLayout="column" fxFlex="45%">
-                            <mat-form-field *ngIf="tax.taxComputation!=='groupOfTaxes'">
+                            <mat-form-field *ngIf="!tax.computation.match('groupOfTaxes')">
                                 <mat-label>Label on Invoices</mat-label>
                                 <input matInput placeholder="Label on Invoices" formControlName="invoiceLabel">
                             </mat-form-field>
@@ -70,8 +70,8 @@
                             <app-tag-chip-input [type]="'tax'" [inputStringList]="tax.tags" (selectedTagsModified)="updateTags($event)"></app-tag-chip-input>
                         </div>
                         <div fxLayout="column" fxFlex="45%" fxLayoutGap="12px" fxLayoutAlign="space-around start">
-                            <mat-checkbox [(ngModel)]="tax.includedInPrice" formControlName="includedInPrice" labelPosition="before" ngDefaultControl *ngIf="tax.taxComputation!=='groupOfTaxes'">Included in Price</mat-checkbox>
-                            <mat-checkbox [(ngModel)]="tax.affectBaseOfSubsequentTax" formControlName="affectSubsequentTaxBase" labelPosition="before" ngDefaultControl *ngIf="tax.taxComputation!=='groupOfTaxes'">Affect Base of Subsequent Taxes</mat-checkbox>
+                            <mat-checkbox [(ngModel)]="tax.includedInPrice" formControlName="includedInPrice" labelPosition="before" ngDefaultControl *ngIf="!tax.taxComputation.match('groupOfTaxes')">Included in Price</mat-checkbox>
+                            <mat-checkbox [(ngModel)]="tax.affectBaseOfSubsequentTax" formControlName="affectSubsequentTaxBase" labelPosition="before" ngDefaultControl *ngIf="!tax.taxComputation.match('groupOfTaxes')">Affect Base of Subsequent Taxes</mat-checkbox>
                             <mat-checkbox [(ngModel)]="tax.taxAdjustment" formControlName="taxAdjustment" labelPosition="before" ngDefaultControl>Tax Adjustment</mat-checkbox>
                         </div>
                     </div>

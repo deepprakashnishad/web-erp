@@ -20,9 +20,10 @@ import { PersonAddEditComponent } from './../person-add-edit/person-add-edit.com
 })
 export class PersonSearchComponent implements OnInit {
 
-	personControl = new FormControl();
+  personControl = new FormControl();
+  @Input() placeholder?: string = "Select Person";
   @Input() selectedPerson: Person;
-
+  @Output() selectionCleared = new EventEmitter<Person>();
 	@Output() personSelected = new EventEmitter<Person>();
 
 	@ViewChild(MatAutocompleteTrigger, {static: false}) trigger;
@@ -66,7 +67,7 @@ export class PersonSearchComponent implements OnInit {
   ngOnChanges(changes: {[propKey: string]: SimpleChange}) {
     for (let propName in changes) {
       if(propName==="selectedPerson" && changes['selectedPerson'].currentValue !== undefined){
-        console.log(changes['selectedPerson'].currentValue);
+        console.log(changes['selectedPerson'].currentValue.name);
         this.personControl.setValue(changes['selectedPerson'].currentValue);
       } 
     }
@@ -79,8 +80,7 @@ export class PersonSearchComponent implements OnInit {
       if(result !== false){
         this.selectedPerson = result;
         this.personSelected.emit(this.selectedPerson);
-        this.openSnackBar(this.selectedPerson.name+" created successfully", "Dismiss");
-        this.personControl.setValue(this.selectedPerson);
+        this.personControl.setValue(this.selectedPerson.name);
       }
     });
   }
@@ -96,10 +96,8 @@ export class PersonSearchComponent implements OnInit {
       if(result){
         this.selectedPerson = result;
         this.personSelected.emit(this.selectedPerson);
-        this.openSnackBar(this.selectedPerson.name+" updated successfully", "Dismiss");
         this.personControl.setValue(this.selectedPerson);
       }
-      
     });
   }
 
@@ -107,5 +105,11 @@ export class PersonSearchComponent implements OnInit {
     this.snackBar.open(message, action, {
       duration: 5000
     });
+  }
+
+  clearSelection(){
+    this.selectionCleared.emit(this.selectedPerson);
+    this.selectedPerson = undefined;
+    this.personControl.setValue(null);
   }
 }

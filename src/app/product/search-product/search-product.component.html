@@ -1,1 +1,36 @@
-<p>search-product works!</p>
+<div fxLayout="row">
+    <div fxFlex="grow">
+        <form>
+            <mat-form-field>
+                <input 
+                    type="text" 
+                    [placeholder]="placeholder" 
+                    matInput 
+                    [formControl]="productControl" 
+                    [matAutocomplete]="productAuto" 
+                    (focus)="onFocus()"/>
+
+                <mat-hint>Type product name, mobile or email</mat-hint>
+                <button mat-button *ngIf="selectedProduct" matSuffix mat-icon-button aria-label="Clear" (click)="clearSelection()">
+                <mat-icon>close</mat-icon>
+                </button>
+            </mat-form-field>
+
+            <mat-autocomplete #productAuto="matAutocomplete" 
+                [displayWith]="displayFn" (optionSelected)="selected($event)">
+                <mat-option *ngFor="let product of filteredProducts" [value]="product">	
+                    <img src=""/>
+                    {{product.name}}
+                </mat-option>
+            </mat-autocomplete>
+        </form>
+    </div>
+    <div fxFlex>
+        <button mat-button color="primary" *ngIf="!selectedProduct" routerLink="/product/create">
+            <mat-icon aria-label="Edit">add</mat-icon>
+        </button>
+        <button mat-button color="primary" *ngIf="selectedProduct" routerLink="/product/update/product.id">
+            <mat-icon aria-label="Edit">edit</mat-icon>
+        </button>
+    </div>
+</div>

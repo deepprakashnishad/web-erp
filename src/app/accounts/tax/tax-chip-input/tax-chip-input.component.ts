@@ -58,9 +58,9 @@ export class TaxChipInputComponent implements OnInit {
 	    if(value && typeof value==="string"){
 	      const filterValue = value.toLowerCase();
 			return list.filter(option => 
-				(option.name.toLowerCase().includes(filterValue) && this.taxes.indexOf(option)<0));  
+				(option.name.toLowerCase().includes(filterValue) && this.taxes.every(ele=>ele.id!==option.id)));  
 	    } else if(list){
-	      return list.filter(option => this.taxes.indexOf(option)<0);
+	      return list.filter(option => this.taxes.every(ele=>ele.id!==option.id));
 	    }
 	  } 
 

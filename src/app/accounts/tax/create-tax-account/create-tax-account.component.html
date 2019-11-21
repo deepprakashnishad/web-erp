@@ -34,15 +34,23 @@
             <mat-option value="costOfRevenue">Cost of Revenue</mat-option>
           </mat-select>
         </mat-form-field>
-        <app-tax-chip-input (selectedTaxesModified)="updateDefaultTaxes($event)"></app-tax-chip-input>
-        <app-tag-chip-input [type]="'tax_account'" (selectedTagsModified)="updateDefaultTags($event)"></app-tag-chip-input>
-        <mat-checkbox formControlName="allowReconciliation" ngDefaultControl labelPosition="before">Allow Reconciliation</mat-checkbox>
-        <mat-checkbox formControlName="deprecated" ngDefaultControl labelPosition="before">Deprecated</mat-checkbox>
+        <app-tax-chip-input (selectedTaxesModified)="updateDefaultTaxes($event)" [taxes]="taxAccount.defaultTaxes"></app-tax-chip-input>
+        <app-tag-chip-input [type]="'tax_account'" (selectedTagsModified)="updateDefaultTags($event)" [inputStringList]="taxAccount.tags"></app-tag-chip-input>
+        <mat-checkbox 
+          formControlName="allowReconciliation" 
+          ngDefaultControl 
+          labelPosition="before"
+          [(ngModel)]="taxAccount.allowReconciliation">Allow Reconciliation</mat-checkbox>
+        <mat-checkbox 
+          formControlName="deprecated" 
+          ngDefaultControl 
+          labelPosition="before"
+          [(ngModel)]="taxAccount.deprecated">Deprecated</mat-checkbox>
       </form>
     </mat-card-content>
     <mat-card-actions>
       <button mat-raised-button color="primary" (click)="saveTaxAccount()">Save</button>
-      <button mat-raised-button (click)="dialogRef.close()">Discard</button>
+      <button mat-raised-button (click)="discard()">Discard</button>
     </mat-card-actions>
   </mat-card>
   <div class="guide">

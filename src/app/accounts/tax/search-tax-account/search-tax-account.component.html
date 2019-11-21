@@ -1,5 +1,5 @@
 <div fxLayout="row" fxLayoutAlign="start center">
-  <div fxFlex>
+  <div fxFlex="grow">
     <form>
       <mat-form-field>
         <input type="text" [placeholder]="placeholder" matInput [formControl]="mControl" [matAutocomplete]="auto" (focus)="onFocus()">
@@ -10,7 +10,7 @@
       </mat-autocomplete>
     </form>
   </div>
-  <div fxFlex="20">
+  <div fxFlex>
     <button mat-icon-button color="primary" (click)="openCreateEditTaxAccountDialog()">
       <mat-icon><i class="fa fa-external-link" aria-hidden="true"></i></mat-icon>
     </button>

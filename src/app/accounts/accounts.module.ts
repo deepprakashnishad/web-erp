@@ -20,7 +20,13 @@ import { TaxChipInputComponent } from './tax/tax-chip-input/tax-chip-input.compo
 import { SharedModule } from '../shared/shared.module';
 import { SearchTaxGroupComponent } from './tax/search-tax-group/search-tax-group.component';
 import { CreateTaxGroupComponent } from './tax/create-tax-group/create-tax-group.component';
-
+import { FiscalPositionComponent } from './fiscal-position/fiscal-position.component';
+import { CreateEditFiscalPositionComponent } from './fiscal-position/create-edit-fiscal-position/create-edit-fiscal-position.component';
+import { SearchFiscalPositionComponent } from './fiscal-position/search-fiscal-position/search-fiscal-position.component';
+import { TaxAccountMapperComponent } from './tax-account-mapper/tax-account-mapper.component';
+import { TaxMapperComponent } from './tax-mapper/tax-mapper.component';
+import { TaxAccount } from './tax/tax-account';
+import { SearchTaxComponent } from './tax/search-tax/search-tax.component';
 
 
 @NgModule({
@@ -33,10 +39,16 @@ import { CreateTaxGroupComponent } from './tax/create-tax-group/create-tax-group
     CreateTaxComponent, 
     CreateTaxAccountComponent,
     SearchTaxAccountComponent,
+    SearchTaxComponent,
     ListTaxAccountComponent,
     TaxChipInputComponent,
     SearchTaxGroupComponent,
-    CreateTaxGroupComponent
+    CreateTaxGroupComponent,
+    FiscalPositionComponent,
+    CreateEditFiscalPositionComponent,
+    SearchFiscalPositionComponent,
+    TaxAccountMapperComponent,
+    TaxMapperComponent
   ],
   imports: [
     CommonModule,
@@ -57,7 +69,10 @@ import { CreateTaxGroupComponent } from './tax/create-tax-group/create-tax-group
     CreateTaxComponent, 
     CreateTaxAccountComponent, 
     ListTaxAccountComponent,
-    CreateTaxGroupComponent
+    CreateTaxGroupComponent,
+    CreateEditFiscalPositionComponent,
+    TaxAccountMapperComponent,
+    TaxMapperComponent
   ],
 })
 export class AccountsModule { }

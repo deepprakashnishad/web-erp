@@ -7,7 +7,7 @@ export class Tax{
     scope: string;
     shortName: string;
     computation: string;
-    value: string;
+    value: number;
     taxAccount: TaxAccount;
     taxAccountRefund: TaxAccount;
     labelOnInvoices: string;

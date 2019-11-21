@@ -19,10 +19,10 @@ import { TaxonomySelectorComponent } from '../taxonomy-selector/taxonomy-selecto
 })
 export class TaxonomyChipInputComponent implements OnInit {
 
-	@Input()inputLabel:string = "Categories";
+	@Input()placeholder:string = "Categories";
 	@Input()excludeCategory: string='';
 	@Output() selectedCategoriesModified = new EventEmitter<Array<string>>();
-	@Input() categories: Array<string>=[];
+	@Input() categories: Array<string>;
   	allCategories: Array<string>;
   	categoryFilteredList: Observable<any[]>;
   	categoryControl=new FormControl();
@@ -38,12 +38,18 @@ export class TaxonomyChipInputComponent implements OnInit {
   	) { }
 
   	ngOnInit() {
-  		this.categoryService.getCategories().subscribe(categories => this.allCategories = categories.map(category=> category.title));
+  		this.categoryService.getCategories().subscribe(
+			categories => this.allCategories = categories.map(category=> category.title)
+		);
 	  	this.categoryFilteredList = this.categoryControl.valueChanges.pipe(
 	    startWith(''),
 	    map((filterStr: string | null) => {
 	      return this._filter(filterStr, this.allCategories)
-	    }));
+		}));
+		
+		if(!this.categories){
+			this.categories = [];
+		}
   	}
 
   	_filter(value:string, list: Array<any>): Array<any>{

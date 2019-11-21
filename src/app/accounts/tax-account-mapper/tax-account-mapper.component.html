@@ -1,0 +1,13 @@
+<mat-card>
+  <mat-card-header><mat-card-title>Tax Mapper</mat-card-title></mat-card-header>
+  <mat-divider></mat-divider>
+  <mat-card-content>
+    <app-search-tax-account [selectedTaxAccount]="taxAccountMap.taxAccount" (selected)="taxAccountSelected($event)"></app-search-tax-account>
+    <app-search-tax-account [selectedTaxAccount]="taxAccountMap.taxAccountToApply" (selected)="taxAccountToApplySelected($event)"></app-search-tax-account>
+  </mat-card-content>
+  <mat-card-actions>
+    <button mat-raised-button color="primary" (click)="addAndCreateMore()">Add and Create More</button>
+    <button mat-raised-button color="primary" (click)="addAndClose()">Add and Close</button>
+    <button mat-raised-button color="primary" (click)="close()">Close</button>
+  </mat-card-actions>
+</mat-card>

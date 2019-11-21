@@ -1,0 +1,50 @@
+<mat-card>
+  <mat-card-header><mat-card-title>{{title}}</mat-card-title></mat-card-header>
+  <mat-divider></mat-divider>
+  <mat-card-content>
+    <form [formGroup]="teamFormGroup">
+      <mat-form-field class="title" fxFlexAlign="bottom" appearance="outline">
+        <mat-label>Team Name</mat-label>
+        <input matInput placeholder="Team Name" formControlName="name">
+      </mat-form-field>
+      <div fxLayout="row" fxLayoutGap="16px">
+            <mat-checkbox formControlName="isQuotations" ngDefaultControl [(ngModel)]="team.isQuotations">Quotations</mat-checkbox>
+            <mat-checkbox formControlName="isInvoices" ngDefaultControl [(ngModel)]="team.isInvoices">Invoices</mat-checkbox>
+      </div>
+      <app-person-search [placeholder]="'Team Leader'" [selectedPerson]="team.teamLeader" (personSelected)="teamLeaderSelected($event)"></app-person-search>
+      <mat-tab-group>
+        <mat-tab label="Team Members">
+          <app-person-search 
+            [placeholder]="'Search Team Members'" 
+            (personSelected)="teamMemberSelected($event)"></app-person-search>
+          <div fxLayout="row wrap" fxLayout.lt-sm="column" fxLayoutGap="0.1%" fxLayoutAlign="space-around center">
+            <h3 *ngIf="team.members.length===0">No partner found. Add new member by search control.</h3>
+            <div 
+              *ngFor="let member of team.members; index as i" 
+              fxLayout="row wrap"
+              fxLayoutGap="2%"
+              class="partner-container">
+                <mat-card>
+                  <mat-card-header fxLayout="row" fxLayoutAlign="space-between start">
+                    <div>
+                      <mat-card-title>{{member.name}}</mat-card-title>
+                      <mat-card-subtitle>{{member.email}}</mat-card-subtitle>
+                      <mat-card-subtitle>{{member.mobile}}</mat-card-subtitle>
+                    </div>
+                    <button mat-button matSuffix mat-icon-button aria-label="Clear" (click)="removeMemberFromTeam(i)">
+                      <mat-icon>delete</mat-icon>
+                    </button>
+                  </mat-card-header>  
+                  <img mat-card-image src="assets/images/blank-profile-picture_100X100.png"/>
+                </mat-card>
+            </div>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </form>
+  </mat-card-content>
+  <mat-card-actions>
+    <button mat-raised-button color="primary" (click)="save()" [disabled]="teamFormGroup.invalid">Save</button>
+    <button mat-raised-button (click)="discard()">Discard</button>
+  </mat-card-actions>
+</mat-card>

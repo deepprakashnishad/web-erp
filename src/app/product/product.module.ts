@@ -78,7 +78,7 @@ import { CategoryChipInputComponent } from './category/category-chip-input/categ
     SharedModule
   ],
   providers:[ProductService, CategoryTreeDatabase],
-  exports:[],
+  exports:[SearchProductComponent],
   entryComponents:[CategoryTreeNodeComponent, AddEditCategoryComponent, TaxonomySelectorComponent],
 })
 export class ProductModule { }

@@ -1,6 +1,6 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Inject } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { MatDialogRef } from '@angular/material';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material';
 import { AccountsService } from '../../accounts.service';
 import { TaxAccount } from '../tax-account';
 import { Tag } from 'src/app/shared/components/tag/tag';
@@ -14,6 +14,7 @@ import { NotifierService } from 'angular-notifier';
 })
 export class CreateTaxAccountComponent implements OnInit {
 
+  title?: string = "Create New Tax Account"
   taxAccount: TaxAccount = new TaxAccount();
   taxAccountForm: FormGroup;
   selectedTags: Array<Tag>=[];
@@ -23,15 +24,20 @@ export class CreateTaxAccountComponent implements OnInit {
     private accountsService: AccountsService,
     private fb: FormBuilder,
     private notifier: NotifierService,
-    private dialogRef: MatDialogRef<CreateTaxAccountComponent>
+    private dialogRef: MatDialogRef<CreateTaxAccountComponent>,
+    @Inject(MAT_DIALOG_DATA) private data: any
   ) { 
-
+    if(data.taxAccount){
+      this.taxAccount = data.taxAccount;
+      this.title = data.title;
+      console.log(this.taxAccount);
+    }
   }
 
   ngOnInit() {
     this.taxAccountForm = this.fb.group({
-      code: ['', [Validators.required]],
-      name: ['', [Validators.required]],
+      code: [this.taxAccount.code, [Validators.required]],
+      name: [this.taxAccount.name, [Validators.required]],
       type: [],
       allowReconciliation: [],
       deprecated: []
@@ -62,5 +68,13 @@ export class CreateTaxAccountComponent implements OnInit {
 
   updateDefaultTags(event){
     this.taxAccount.tags = event;
+  }
+
+  updateDefaultTaxes(event){
+    this.taxAccount.defaultTaxes = event;
+  }
+
+  discard(){
+    this.dialogRef.close()
   }
 }

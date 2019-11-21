@@ -4,15 +4,28 @@
 }
 
 .drawer-sidebar-container{
-	min-height: 100%;
 	padding: 10px;
 }
 
+mat-drawer{
+	overflow-y: hidden;
+	background-color: #f5f5f5;
+}
+
+.mat-drawer-side{
+	border: none;
+}
+
+.drawer-sidebar-container{
+	overflow-y: auto;
+}
+
 mat-drawer-content {
-  /*display: flex;
-  flex-direction: column;
-  align-items: flex-start;*/
   background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAABZJREFUeNpi2r9//38gYGAEESAAEGAAasgJOgzOKCoAAAAASUVORK5CYII=);
+}
+
+mat-expansion-panel{
+	border-radius: 0px;
 }
 
 div.main-menu > span{

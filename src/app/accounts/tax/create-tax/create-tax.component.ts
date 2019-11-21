@@ -7,6 +7,7 @@ import { TaxService } from './../tax.service';
 import { Tax } from './../tax';
 import { MatAutocompleteSelectedEvent, MatAutocompleteTrigger } from '@angular/material';
 import { AccountsService } from '../../accounts.service';
+import { NotifierService } from 'angular-notifier';
 
 
 @Component({
@@ -24,11 +25,12 @@ export class CreateTaxComponent implements OnInit {
   		private accountsService: AccountsService,
       private formBuilder: FormBuilder,
       private route: ActivatedRoute,
+      private notifier: NotifierService
   	) {
       this.taxForm = formBuilder.group({
         name: ['', [Validators.required]],
         scope: ['None'],
-        taxComputation: ['pricePercentage'],
+        computation: ['pricePercentage'],
         value: [''],
         invoiceLabel: [],
         taxGroup: [],
@@ -50,14 +52,14 @@ export class CreateTaxComponent implements OnInit {
 
   setForm(){
     this.taxForm.get("name").setValue(this.tax.name);  
-    this.taxForm.get("taxComputation").setValue(this.tax.computation);
+    this.taxForm.get("computation").setValue(this.tax.computation);
     this.taxForm.get("value").setValue(this.tax.value);
     this.taxForm.get("invoiceLabel").setValue(this.tax.labelOnInvoices);
   }
 
   saveTax(){
     this.tax.name = this.taxForm.get("name").value;
-    this.tax.computation = this.taxForm.get("taxComputation").value;
+    this.tax.computation = this.taxForm.get("computation").value;
     this.tax.scope = this.taxForm.get("scope").value;
     this.tax.labelOnInvoices = this.taxForm.get("invoiceLabel").value;
     this.tax.shortName = this.taxForm.get("name").value;
@@ -66,10 +68,12 @@ export class CreateTaxComponent implements OnInit {
     if(!this.tax.id){
       this.accountsService.addTax(this.tax).subscribe((res)=>{
         this.tax=res;
+        this.notifier.notify("success", `${this.tax.name} tax created successfully`);
       });  
     }else{
       this.accountsService.updateTax(this.tax).subscribe((res)=>{
         this.tax=res;
+        this.notifier.notify("success", `${this.tax.name} tax updated successfully`);
       });  
     }
   }

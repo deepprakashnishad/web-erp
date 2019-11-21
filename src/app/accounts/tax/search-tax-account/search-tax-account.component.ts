@@ -16,6 +16,7 @@ export class SearchTaxAccountComponent implements OnInit, OnChanges {
 
   @Input() placeholder?: string = "Select Tax Account";
   @Input() selectedTaxAccount?: TaxAccount;
+  @Input() selectedTaxAccountId?: string;
   @Output() selected = new EventEmitter<TaxAccount>()
   public mControl = new FormControl();
   itemFilteredList: Observable<TaxAccount[]>
@@ -53,6 +54,12 @@ export class SearchTaxAccountComponent implements OnInit, OnChanges {
       if(propName==="selectedTaxAccount" && changedProp.currentValue!==undefined){
         this.mControl.setValue(this.selectedTaxAccount);
       }
+      if(propName==="selectedTaxAccountId" && changedProp.currentValue!==undefined){
+        this.accountService.getTaxAccounts({id: this.selectedTaxAccountId}).subscribe(res=>{
+          this.selectedTaxAccount = res[0];
+          this.mControl.setValue(this.selectedTaxAccount);
+        });
+      }
     }
   }
 
@@ -78,9 +85,16 @@ export class SearchTaxAccountComponent implements OnInit, OnChanges {
   }
 
   openCreateEditTaxAccountDialog(){
+    var data = {};
+
+    if(this.selectedTaxAccount){
+      data['taxAccount'] = this.selectedTaxAccount;
+      data['title'] = `Edit Tax Account ${this.selectedTaxAccount.name}`;
+    }
     this.dialogRef = this.dialog.open(CreateTaxAccountComponent, {
       width: '1000px',
-      height: '600px'
+      height: '600px',
+      data: data
     });
 
     this.dialogRef.afterClosed().subscribe((result: TaxAccount)=>{

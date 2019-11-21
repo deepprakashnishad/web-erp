@@ -1,0 +1,32 @@
+<mat-card>
+    <mat-card-header>
+        <button mat-raised-button color="primary" (click)="openCreateEditFiscalPositionDialog({}, -1)">Create New</button>
+    </mat-card-header>
+    <mat-card-content>
+        <mat-divider></mat-divider>
+        <h3 *ngIf="fiscalPositions.length==0" style="margin-top:16px">No fiscal positions exists. Create new fiscal position by clicking 'Create New' button</h3>
+        <div *ngIf="fiscalPositions.length>0" style="margin-top:16px">
+            <table mat-table [dataSource]="fiscalPositions" matSort>
+                <ng-container matColumnDef="name">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Fiscal Position Name</th>
+                    <td mat-cell *matCellDef="let row"> {{row.name}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef> Action </th>
+                    <td mat-cell *matCellDef="let row; let i=index">
+                    <div class="button-row">
+                        <button mat-icon-button color="primary" (click)="openCreateEditFiscalPositionDialog(row, i)"><mat-icon>edit</mat-icon></button>
+                        <button mat-icon-button color="warn" (click)="deleteFiscalPosition(row.id, i)"><mat-icon>delete</mat-icon></button>
+                    </div>
+                    </td>
+                </ng-container>
+            
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;">
+                </tr>
+            </table>
+            <mat-paginator [length]="fiscalPositions.length" [pageSizeOptions]="[5, 10, 25, 100]"></mat-paginator>
+        </div>
+    </mat-card-content>
+  </mat-card>

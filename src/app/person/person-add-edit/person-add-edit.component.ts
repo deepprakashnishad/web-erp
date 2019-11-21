@@ -6,6 +6,7 @@ import { Person } from './../person';
 import { Role } from './../../role/role';
 import { PersonService } from './../person.service';
 import { RoleService } from './../../role/role.service';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-person-add-edit.component',
@@ -26,7 +27,8 @@ export class PersonAddEditComponent implements OnInit {
     private personService: PersonService,
     private roleService: RoleService,
     public snackBar: MatSnackBar,
-	  public dialogRef: MatDialogRef<PersonAddEditComponent>,
+    public dialogRef: MatDialogRef<PersonAddEditComponent>,
+    private notifier: NotifierService,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) { }
 
@@ -58,7 +60,8 @@ export class PersonAddEditComponent implements OnInit {
   		this.personService.add(person)
   		.subscribe((person)=>{
         this.person = person;
-  			this.openSnackBar(person.name + " created successfully. Assign role and permissions", "Dismiss");
+        this.notifier.notify("success",`${person.name} created successfully. Assign role and permissions`);
+  			// this.openSnackBar(person.name + " created successfully. Assign role and permissions", "Dismiss");
   		}, (error)=>{
   			this.errors.push(error.error.msg);
   		});
@@ -66,7 +69,8 @@ export class PersonAddEditComponent implements OnInit {
   		this.personService.update(person)
   		.subscribe((person)=>{
         person.permissions = this.person.permissions;
-  			this.updatePersonPermission(person);
+        this.updatePersonPermission(person);
+        this.notifier.notify("success",`${person.name} updated successfully`);
   		}, error=>{
   			this.errors.push(error.error.msg);
   		});
@@ -89,11 +93,5 @@ export class PersonAddEditComponent implements OnInit {
 
   onPermissionUpdate($event){
     this.person.permissions = $event;
-  }
-
-  openSnackBar(message: string, action: string) {
-    this.snackBar.open(message, action, {
-      duration: 5000
-    });
   }
 }

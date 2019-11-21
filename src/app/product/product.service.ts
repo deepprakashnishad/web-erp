@@ -29,7 +29,14 @@ export class ProductService {
 	    'Content-Type':  'application/json',
     	'Authorization': 'Bearer ' + this.authenticationService.getTokenOrOtherStoredData()
 	  })
-	};*/
+  };*/
+  
+  fetchFilteredProductList(strQuery: any): Observable<Array<Product>> {
+    let mUrl = this.productUrl+'/get?strQuery='+strQuery;
+  	return this.http.get<Product>(mUrl)
+  		.pipe(
+  			catchError(this.handleError('Get Token', null)));
+  }
 
   getProducts(criteria?: any): Observable<Array<Product>> {
   	return this.http.get<Product>(this.productUrl, {

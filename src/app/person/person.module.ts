@@ -11,9 +11,17 @@ import { PersonComponent } from './person.component';
 import { PersonSearchComponent} from './person-search/person-search.component';
 import {PersonService} from './person.service';
 import { PersonAddEditComponent } from './person-add-edit/person-add-edit.component';
+import { TeamSearchComponent } from './team-search/team-search.component';
+import { TeamAddEditComponent } from './team-add-edit/team-add-edit.component';
 
 @NgModule({
-  declarations: [PersonComponent, PersonAddEditComponent, PersonSearchComponent],
+  declarations: [
+    PersonComponent, 
+    PersonAddEditComponent, 
+    PersonSearchComponent,
+    TeamSearchComponent,
+    TeamAddEditComponent
+  ],
   imports: [
     CommonModule,
     PersonRoutingModule,
@@ -24,8 +32,8 @@ import { PersonAddEditComponent } from './person-add-edit/person-add-edit.compon
     SharedModule,
     FlexLayoutModule
   ],
-  entryComponents:[PersonAddEditComponent],
+  entryComponents:[PersonAddEditComponent, TeamAddEditComponent],
   providers:[PersonService],
-  exports: [PersonSearchComponent]
+  exports: [PersonSearchComponent, TeamSearchComponent]
 })
 export class PersonModule { }

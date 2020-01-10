@@ -1,0 +1,27 @@
+<mat-card>
+    <mat-card-header fxLayout="row">
+      <mat-card-title>{{title}}</mat-card-title>
+    </mat-card-header>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <form [formGroup]="formGroup">
+          <div fxLayout="column" >
+            <mat-form-field class="title" fxFlexAlign="bottom" appearance="outline">
+              <mat-label>Name</mat-label>
+              <input matInput placeholder="Name" formControlName="name">
+            </mat-form-field>
+            <app-country-chip-input [countries]="countryGroup.countries" (selectedCountryesModified)="selectedCountryesModified($event)"></app-country-chip-input>
+          </div>
+      </form>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="save()" [disabled]="formGroup.invalid">
+        <i class="fa fa-save"></i>
+        <span *ngIf="countryGroup.id">Update</span><span *ngIf="!countryGroup.id">Save</span>
+      </button>
+      <button mat-button (click)="discard()">
+      <i class="fa fa-trash"></i>
+        Discard
+      </button>
+    </mat-card-actions>
+</mat-card>

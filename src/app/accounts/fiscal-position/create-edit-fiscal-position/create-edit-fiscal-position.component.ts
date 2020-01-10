@@ -39,7 +39,8 @@ export class CreateEditFiscalPositionComponent implements OnInit {
       name: ['', [Validators.required]],
       isActive: [''],
       detectAutomatically: [''],
-      legalNotes: ['']
+      legalNotes: [''],
+      vatRequired: ['']
     });
 
     if(Object.keys(this.data).length>0){
@@ -138,5 +139,15 @@ export class CreateEditFiscalPositionComponent implements OnInit {
   deleteTaxMap(taxMap, index){
     this.arrTaxMap.splice(index, 1);
     this.taxMapTable.renderRows();
+  }
+
+  countryGroupSelected(event){
+    this.fiscalPosition.countryGroup = event.id;
+    this.fiscalPosition.country = null;
+  }
+
+  countrySelected(event){
+    this.fiscalPosition.country = event.id;
+    this.fiscalPosition.countryGroup = null;
   }
 }

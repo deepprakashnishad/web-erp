@@ -4,7 +4,7 @@
 
 export const environment = {
   production: false,
-  baseurl: 'http://localhost:1337'
+  baseurl: 'http://localhost:1337',
 };
 
 /*

@@ -1,0 +1,108 @@
+<mat-card>
+    <mat-card-header fxLayout="row">
+      <mat-card-title>{{title}}</mat-card-title>
+      <div fxFlex="auto"></div>
+      <div class="button-row">
+        <button mat-raised-button color="primary" (click)="saveJournal()" [disabled]="journalForm.invalid">
+          <i class="fa fa-save"></i>
+          <span *ngIf="journal.id">Update</span><span *ngIf="!journal.id">Save</span>
+        </button>
+        <button mat-button (click)="discard()">
+        <i class="fa fa-trash"></i>
+          Discard
+        </button>
+      </div>
+    </mat-card-header>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <form [formGroup]="journalForm">
+          <div fxLayout="row" fxLayoutAlign="space-between start" fxLayoutGap="24px">
+            <div fxFlex="grow">
+                <mat-form-field class="title" fxFlexAlign="bottom" appearance="outline">
+                  <mat-label>Name</mat-label>
+                  <input matInput placeholder="Name" formControlName="name">
+                </mat-form-field>
+            </div>
+            <div fxFlex="30">
+              <mat-form-field>
+                <mat-label>Journal Type</mat-label>
+                <mat-select [(ngModel)]="journal.type" placeholder="Select Journal Type" formControlName="type">
+                  <mat-option value="sale">Sale</mat-option>
+                  <mat-option value="purchase">Purchase</mat-option>
+                  <mat-option value="cash">Cash</mat-option>
+                  <mat-option value="bank">Bank</mat-option>
+                  <mat-option value="miscellaneous">Miscellaneous</mat-option>
+                </mat-select>
+              </mat-form-field>
+            </div>
+          </div>
+          <mat-tab-group>
+              <mat-tab label="Journal Entries">
+                <div fxLayout="row" fxLayoutAlign="start start" fxLayoutGap="24px">
+                  <div fxFlex="grow">
+                    <mat-form-field fxFlexAlign="bottom" appearance="outline">
+                      <mat-label>Short Code</mat-label>
+                      <input matInput placeholder="Short Code" formControlName="shortCode">
+                    </mat-form-field>
+                  </div>
+                  <div fxFlex="48">
+                      <app-search-tax-account 
+                      [selectedTaxAccountId]="journal.debitAccountId"
+                      [placeholder]="'Default Debit Account'"
+                      (selected)="debitAccountSelected($event)"></app-search-tax-account>
+                    <app-search-tax-account 
+                      [selectedTaxAccountId]="journal.creditAccountId"
+                      [placeholder]="'Default Credit Account'"
+                      (selected)="creditAccountSelected($event)"></app-search-tax-account>
+                  </div>
+                </div>
+              </mat-tab>
+              <mat-tab label="Advanced Settings">
+                <mat-checkbox 
+                  [(ngModel)]="journal.groupInvoiceLines" 
+                  formControlName="groupInvoiceLines"
+                  labelPosition="before"
+                  *ngIf="journal.type.match('sale') || journal.type.match('purchase')">Group Invoice Lines</mat-checkbox>
+
+                <div *ngIf="journal.type.match('cash') || journal.type.match('bank')">
+                  <div fxLayout="row" fxLayoutGap="24px">
+                      <mat-label class="title">Debit Method</mat-label>
+                      <mat-checkbox 
+                      [(ngModel)]="journal.debitElectronic" 
+                      formControlName="debitElectronic"
+                      labelPosition="before">Electronic</mat-checkbox>
+                      <mat-checkbox 
+                      [(ngModel)]="journal.debitManual" 
+                      formControlName="debitManual"
+                      labelPosition="before">Manual</mat-checkbox>
+                  </div>
+
+                  <div fxLayout="row" fxLayoutGap="24px">
+                    <mat-label class="title">Payment Method</mat-label>
+                    <mat-checkbox 
+                      [(ngModel)]="journal.paymentMethodManual" 
+                      formControlName="paymentMethodManual"
+                      labelPosition="before">Manual</mat-checkbox>
+                  </div>
+                  <app-search-tax-account 
+                    [placeholder]="'Profit Account'" 
+                    [selectedTaxAccountId]="journal.profitAccountId"
+                    (selected)="selectedProfitAccount($event)"
+                    *ngIf="journal.type.match('cash')"></app-search-tax-account>
+                  <app-search-tax-account 
+                    [placeholder]="'Loss Account'" 
+                    [selectedTaxAccountId]="journal.lossAccountId"
+                    (selected)="selectedLossAccount($event)"
+                    *ngIf="journal.type.match('cash')"></app-search-tax-account>
+                </div>
+              </mat-tab>
+              <mat-tab label="Bank Account" *ngIf="journal.type.match('bank')">
+                <mat-form-field fxFlexAlign="bottom" appearance="outline">
+                  <mat-label>Account Number</mat-label>
+                  <input matInput placeholder="Account Number" formControlName="accountNumber">
+                </mat-form-field>
+              </mat-tab>
+          </mat-tab-group>
+      </form>
+    </mat-card-content>
+</mat-card>

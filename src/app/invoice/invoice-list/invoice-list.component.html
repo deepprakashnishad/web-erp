@@ -1,1 +1,67 @@
-<p>invoice-list works!</p>
+<mat-card>
+    <mat-card-header>
+        <button mat-raised-button color="primary" routerLink="/invoice/create/{{invoiceFor}}">Create New</button>
+    </mat-card-header>
+    <mat-card-content>
+        <mat-divider></mat-divider>
+        <h3 *ngIf="invoices.length==0" style="margin-top:16px">No fiscal positions exists. Create new fiscal position by clicking 'Create New' button</h3>
+        <div *ngIf="invoices.length>0" style="margin-top:16px">
+            <table mat-table [dataSource]="invoices" matSort>
+                <ng-container matColumnDef="partner">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Customer</th>
+                    <td mat-cell *matCellDef="let row"> {{row.partner.name}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="invoiceDate">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Invoice Date</th>
+                    <td mat-cell *matCellDef="let row"> {{row.invoiceDate}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="number">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Number</th>
+                    <td mat-cell *matCellDef="let row"> {{row.number}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="salesPerson">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Sales Person</th>
+                    <td mat-cell *matCellDef="let row"> {{row.salesPerson?.name}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="dueDate">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Due Date</th>
+                    <td mat-cell *matCellDef="let row"> {{row.dueDate}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="total">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Total</th>
+                    <td mat-cell *matCellDef="let row"> {{row.totalAmount}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="amountDue">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Amount Due</th>
+                    <td mat-cell *matCellDef="let row"> {{row.dueAmount}} </td>
+                </ng-container>
+
+
+                <ng-container matColumnDef="status">
+                    <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
+                    <td mat-cell *matCellDef="let row"> {{row.status}} </td>
+                </ng-container>
+
+                <ng-container matColumnDef="actions">
+                    <th mat-header-cell *matHeaderCellDef> Action </th>
+                    <td mat-cell *matCellDef="let row; let i=index">
+                    <div class="button-row">
+                        <button mat-icon-button color="primary" routerLink="/invoice/update/{{row.id}}"><mat-icon>edit</mat-icon></button>
+                    </div>
+                    </td>
+                </ng-container>
+            
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;">
+                </tr>
+            </table>
+            <mat-paginator [length]="invoices.length" [pageSizeOptions]="[5, 10, 25, 100]"></mat-paginator>
+        </div>
+    </mat-card-content>
+  </mat-card>

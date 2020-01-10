@@ -5,8 +5,16 @@ import { InvoiceListComponent } from './invoice-list/invoice-list.component';
 import { CreateInvoiceComponent } from './create-invoice/create-invoice.component';
 
 const invoiceRoutes: Routes = [
+	{
+		path:"",
+		redirectTo: "index/"
+	},
 	{ 
 		path: 'index',
+		redirectTo: "index/"
+	},
+	{ 
+		path: 'index/:invoiceFor',
 		children:[
 			{
 				path: "",
@@ -17,7 +25,7 @@ const invoiceRoutes: Routes = [
 		]
 	},
 	{
-		path: 'create',
+		path: 'create/:invoiceFor',
 		children:[
 			{
 				path: "",

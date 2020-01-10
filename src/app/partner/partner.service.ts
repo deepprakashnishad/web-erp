@@ -40,8 +40,10 @@ export class PartnerService {
         catchError(this.handleError('Get Token', null)));
   }
 
-  getPartners(): Observable<Array<Partner>> {
-  	return this.http.get<Partner>(this.partnerUrl)
+  getPartners(criteria): Observable<Array<Partner>> {
+  	return this.http.get<Partner>(this.partnerUrl, {
+      params: criteria
+    })
   		.pipe(
   			retry(2),
   			catchError(this.handleError('Get Token', null))

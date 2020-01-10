@@ -3,6 +3,7 @@ import { MatDialog, MatDialogRef, MatSnackBar } from '@angular/material';
 import { Permission } from '../permission';
 import { PermissionService } from '../permission.service';
 import { AddEditPermissionComponent } from '../add-edit-permission/add-edit-permission.component';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-view-permissions',
@@ -18,14 +19,14 @@ export class ViewPermissionsComponent implements OnInit {
 
   constructor(
     private dialog: MatDialog,
-    public snackBar: MatSnackBar,
+    private notifier: NotifierService,
     private permissionService: PermissionService
   ) { }
 
   ngOnInit() {
   }
 
-  openAddEditPermissionDialog(permission){
+  openAddEditPermissionDialog(permission, index){
   	const dialogRef = this.dialog.open(AddEditPermissionComponent, {
       data: {
         permission: permission
@@ -33,22 +34,19 @@ export class ViewPermissionsComponent implements OnInit {
     });
 
   	dialogRef.afterClosed().subscribe((result) => {
-      console.log(result);
+      if(result){
+        console.log(result);
+        this.permissions[index]=result.permission;
+        this.notifier.notify("success", "Permission updated successfully");
+      }
     });
   }
 
-  deletePermission(permission){
-    const index = this.permissions.indexOf(permission);
+  deletePermission(permission, index){
     this.permissionService.deletePermission(permission.id)
     .subscribe(permission=>{
       this.permissions.splice(index, 1);
-      this.openSnackBar('Permission deleted successfully', 'Dismiss');
+      this.notifier.notify("success", "Permission deleted successfully");
     })
-  }
-
-  openSnackBar(message: string, action: string) {
-    this.snackBar.open(message, action, {
-      duration: 5000
-    });
   }
 }

@@ -21,6 +21,7 @@ import { PersonAddEditComponent } from './../person-add-edit/person-add-edit.com
 export class PersonSearchComponent implements OnInit {
 
   personControl = new FormControl();
+  @Input() disabled?: boolean=false;
   @Input() placeholder?: string = "Select Person";
   @Input() selectedPerson: Person;
   @Output() selectionCleared = new EventEmitter<Person>();
@@ -67,7 +68,6 @@ export class PersonSearchComponent implements OnInit {
   ngOnChanges(changes: {[propKey: string]: SimpleChange}) {
     for (let propName in changes) {
       if(propName==="selectedPerson" && changes['selectedPerson'].currentValue !== undefined){
-        console.log(changes['selectedPerson'].currentValue.name);
         this.personControl.setValue(changes['selectedPerson'].currentValue);
       } 
     }

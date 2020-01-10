@@ -7,13 +7,13 @@
 		</mat-form-field>
 		<h5>Available Permissions</h5>
 		<ul>
-			<li *ngFor="let permission of permissions | myfilter:['permission']:filterStr:true" matTooltip="{{permission.description}}" matTooltipPosition="left">
+			<li *ngFor="let permission of permissions | myfilter:['permission']:filterStr:true; index as i" matTooltip="{{permission.description}}" matTooltipPosition="left">
 				{{permission.permission}}
 				<span *ngIf="isEditPermitted">
-					<button mat-icon-button (click)="openAddEditPermissionDialog(permission)">
+					<button mat-icon-button (click)="openAddEditPermissionDialog(permission, i)">
 						<mat-icon>edit</mat-icon>
 					</button>
-					<button mat-icon-button (click)="deletePermission(permission)">
+					<button mat-icon-button (click)="deletePermission(permission, i)">
 						<mat-icon>delete</mat-icon>
 					</button>
 				</span>

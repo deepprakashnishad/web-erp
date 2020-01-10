@@ -6,26 +6,27 @@
       <mat-list>
       <mat-expansion-panel>
         <mat-expansion-panel-header>Profile</mat-expansion-panel-header>
-        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/accounts']">Dashboard</span></div></mat-list-item>
+        <mat-list-item class="link" [routerLink]="['/accounts']"><div class="sub-menu">Dashboard</div></mat-list-item>
       </mat-expansion-panel>
       <mat-expansion-panel>
         <mat-expansion-panel-header>Sales</mat-expansion-panel-header>
-        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/invoice/create']">Customer Invoices</span></div></mat-list-item>
-        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/accounts']">Payments</span></div></mat-list-item>
-        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/partner/index']">Customers</span></div></mat-list-item>
-        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/product/index']">Sellable Products</span></div></mat-list-item>
+        <mat-list-item class="link" [routerLink]="['/invoice/index/customer']"><div class="sub-menu">Customer Invoices</div></mat-list-item>
+        <mat-list-item class="link" [routerLink]="['/accounts']"><div class="sub-menu">Payments</div></mat-list-item>
+        <mat-list-item class="link" [routerLink]="['/partner/index/customer']"><div class="sub-menu">Customers</div></mat-list-item>
+        <mat-list-item class="link" [routerLink]="['/product/index']"><div class="sub-menu">Saleable Products</div></mat-list-item>
       </mat-expansion-panel>
       <mat-expansion-panel>
         <mat-expansion-panel-header>Purchases</mat-expansion-panel-header>
-        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/accounts']">Vendor Bills</span></div></mat-list-item>
-        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/accounts']">Payments</span></div></mat-list-item>
-        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/partner/partner']" [queryParams]="{type: 'vendor'}">Vendors</span></div></mat-list-item>
+        <mat-list-item class="link" [routerLink]="['/invoice/index/vendor']"><div class="sub-menu">Vendor Bills</div></mat-list-item>
+        <mat-list-item class="link" [routerLink]="['/accounts']"><div class="sub-menu">Payments</div></mat-list-item>
+        <mat-list-item class="link" [routerLink]="['/partner/index/vendor']"><div class="sub-menu">Vendors</div></mat-list-item>
       </mat-expansion-panel>
       <mat-expansion-panel>
         <mat-expansion-panel-header>Account Configuration</mat-expansion-panel-header>
-        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/accounts/payment-terms']">Payment Terms</span></div></mat-list-item>
-        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/accounts/taxes']">Taxes</span></div></mat-list-item>
-        <mat-list-item><div class="sub-menu"><span class="link" [routerLink]="['/accounts/fiscal-position']">Fiscal Position</span></div></mat-list-item>
+        <mat-list-item class="link" [routerLink]="['/accounts/payment-terms']"><div class="sub-menu">Payment Terms</div></mat-list-item>
+        <mat-list-item class="link" [routerLink]="['/accounts/taxes']"><div class="sub-menu"><span>Taxes</span></div></mat-list-item>
+        <mat-list-item class="link" [routerLink]="['/accounts/fiscal-position']"><div class="sub-menu">Fiscal Position</div></mat-list-item>
+        <mat-list-item class="link" [routerLink]="['/accounts/journal']"><div class="sub-menu">Journal</div></mat-list-item>
       </mat-expansion-panel>
     </mat-list>
   </mat-drawer>

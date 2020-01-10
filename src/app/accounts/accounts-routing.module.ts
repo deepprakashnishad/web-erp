@@ -8,6 +8,8 @@ import { CreateTaxComponent } from './tax/create-tax/create-tax.component';
 import { TaxComponent } from './tax/tax.component';
 import { FiscalPositionComponent } from './fiscal-position/fiscal-position.component';
 import { CreateEditFiscalPositionComponent } from './fiscal-position/create-edit-fiscal-position/create-edit-fiscal-position.component';
+import { JournalComponent } from './journal/journal.component';
+import { CreateEditJournalComponent } from './journal/create-edit-journal/create-edit-journal.component';
 
 const accountRoutes: Routes = [
 	{ 
@@ -118,7 +120,39 @@ const accountRoutes: Routes = [
 				outlet: "sidebar-content",
 			}
 		]
+	},{
+		path: 'journal',
+		children:[
+			{
+				path: "",
+				component: JournalComponent,
+				data:{title: 'Journal'},
+				outlet: "sidebar-content",
+			}
+		]
 	},
+	/* {
+		path: 'journal/create',
+		children:[
+			{
+				path: "",
+				component: CreateEditJournalComponent,
+				data:{title: 'Create Journal'},
+				outlet: "sidebar-content",
+			}
+		]
+	},
+	{
+		path: 'fiscal-position/update/:id',
+		children:[
+			{
+				path: "",
+				component: CreateEditJournalComponent,
+				data:{title: 'Edit Journal'},
+				outlet: "sidebar-content",
+			}
+		]
+	}, */
 ]
 
 @NgModule({

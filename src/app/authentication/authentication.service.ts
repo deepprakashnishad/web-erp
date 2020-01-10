@@ -31,7 +31,10 @@ export class AuthenticationService {
   	private http: HttpClient,
     private router: Router
   ) {
-  	this.config = config;
+    this.config = config;
+    if(localStorage.getItem("isLoggedIn")){
+      this.isLoggedIn.next(true);
+    }
   }
 
   authorizeUser(accessListReqd: string[]):boolean{

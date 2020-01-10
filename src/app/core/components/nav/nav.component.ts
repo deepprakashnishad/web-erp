@@ -70,9 +70,10 @@ export class NavComponent implements OnInit, OnDestroy {
   }
 
   public ngOnDestroy() {
-
-
     this.unsubscribe();
   }
 
+  signOut(){
+    this.authService.logout();
+  }
 }

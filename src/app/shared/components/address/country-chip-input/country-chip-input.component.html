@@ -1,0 +1,35 @@
+<div fxLayout="row">
+    <div fxFlex="grow">
+      <mat-form-field class="full-width">
+        <mat-chip-list #countryList>
+            <mat-chip
+              *ngFor="let country of countries"
+              [selectable]="false"
+              removable="true"
+              (removed)="remove(country)">
+              {{country.name}}
+              <mat-icon matChipRemove>cancel</mat-icon>
+            </mat-chip>
+          </mat-chip-list>
+        <input
+          matInput
+            [placeholder]="placeholder"
+            #countryInput
+            [formControl]="countryControl"
+            [matAutocomplete]="countryAuto"
+            [matChipInputFor]="countryList"
+            [matChipInputSeparatorKeyCodes]="separatorKeysCodes"
+            [matChipInputAddOnBlur]="true"
+            (focus)="onFocus()" />
+          
+        <mat-autocomplete #countryAuto="matAutocomplete" (optionSelected)="selected($event)">
+            <mat-option *ngFor="let country of countryFilteredList | async" [value]="country">{{country.name}}</mat-option>
+        </mat-autocomplete>
+      </mat-form-field>
+    </div>
+    <div fxFlex>
+      <button mat-icon-button (click)="openCreateEditDialog()">
+        <mat-icon><i class="fa fa-external-link" aria-hidden="true"></i></mat-icon>
+      </button>
+    </div>
+  </div>

@@ -13,6 +13,7 @@ export class Partner{
 	creation_date: string;
 	active: boolean;
 	isSupplier: boolean;
+	isCustomer: boolean;
 	email: string;
 	language: string;
 	fax: string;
@@ -40,4 +41,8 @@ export class Partner{
 	stateCode: string;
 	countryCode: string;
 	pincode: string;
+
+	constructor(){
+		this.partnerType = "company";
+	}
 }

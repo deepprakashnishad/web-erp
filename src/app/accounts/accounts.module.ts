@@ -27,6 +27,10 @@ import { TaxAccountMapperComponent } from './tax-account-mapper/tax-account-mapp
 import { TaxMapperComponent } from './tax-mapper/tax-mapper.component';
 import { TaxAccount } from './tax/tax-account';
 import { SearchTaxComponent } from './tax/search-tax/search-tax.component';
+import { Journal } from './journal/journal';
+import { JournalComponent } from './journal/journal.component';
+import { CreateEditJournalComponent } from './journal/create-edit-journal/create-edit-journal.component';
+import { SearchJournalComponent } from './journal/search-journal/search-journal.component';
 
 
 @NgModule({
@@ -48,7 +52,10 @@ import { SearchTaxComponent } from './tax/search-tax/search-tax.component';
     CreateEditFiscalPositionComponent,
     SearchFiscalPositionComponent,
     TaxAccountMapperComponent,
-    TaxMapperComponent
+    TaxMapperComponent,
+    JournalComponent,
+    CreateEditJournalComponent,
+    SearchJournalComponent
   ],
   imports: [
     CommonModule,
@@ -62,7 +69,9 @@ import { SearchTaxComponent } from './tax/search-tax/search-tax.component';
   providers:[AccountsService, TaxService],
   exports:[
     SearchTaxAccountComponent,
-    TaxChipInputComponent
+    TaxChipInputComponent,
+    SearchFiscalPositionComponent,
+    SearchJournalComponent
   ],
   entryComponents:[
     CreatePaymentTermLineComponent, 
@@ -72,7 +81,8 @@ import { SearchTaxComponent } from './tax/search-tax/search-tax.component';
     CreateTaxGroupComponent,
     CreateEditFiscalPositionComponent,
     TaxAccountMapperComponent,
-    TaxMapperComponent
+    TaxMapperComponent,
+    CreateEditJournalComponent
   ],
 })
 export class AccountsModule { }

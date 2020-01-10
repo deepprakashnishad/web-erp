@@ -8,6 +8,7 @@ import { Tax } from './../tax';
 import { MatAutocompleteSelectedEvent, MatAutocompleteTrigger } from '@angular/material';
 import { AccountsService } from '../../accounts.service';
 import { NotifierService } from 'angular-notifier';
+import { Location } from '@angular/common';
 
 
 @Component({
@@ -25,7 +26,8 @@ export class CreateTaxComponent implements OnInit {
   		private accountsService: AccountsService,
       private formBuilder: FormBuilder,
       private route: ActivatedRoute,
-      private notifier: NotifierService
+      private notifier: NotifierService,
+      private location: Location
   	) {
       this.taxForm = formBuilder.group({
         name: ['', [Validators.required]],
@@ -74,6 +76,7 @@ export class CreateTaxComponent implements OnInit {
       this.accountsService.updateTax(this.tax).subscribe((res)=>{
         this.tax=res;
         this.notifier.notify("success", `${this.tax.name} tax updated successfully`);
+        this.location.back();
       });  
     }
   }
@@ -94,4 +97,8 @@ export class CreateTaxComponent implements OnInit {
   taxGroupSelected(event){
     this.tax.taxGroup = event;
   }  
+
+  discard(){
+    this.location.back();
+  }
 }

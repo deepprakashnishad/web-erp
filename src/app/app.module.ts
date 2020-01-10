@@ -3,10 +3,9 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { NgModule, NO_ERRORS_SCHEMA } from '@angular/core';
 import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 import { MaterialModule } from './material.module'
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClientModule } from '@angular/common/http';
 import { AppRoutingModule } from './app-routing.module';
 import { FlexLayoutModule } from "@angular/flex-layout";
-
 import {APP_CONFIG, AppConfig} from './app.config';
 import { DialogService } from './dialog.service'
 import { httpInterceptorProviders } from './core/components/http-interceptors/index';
@@ -18,15 +17,11 @@ import { PageNotFoundComponent } from './core/components/page-not-found/page-not
 import { HomeComponent } from './home/home.component';
 import { ProgressSpinnerComponent } from './core/components/progress-spinner/progress-spinner.component';
 import { LayoutModule } from '@angular/cdk/layout';
-import { MatToolbarModule } from '@angular/material/toolbar';
-import { MatButtonModule } from '@angular/material/button';
-import { MatSidenavModule } from '@angular/material/sidenav';
-import { MatIconModule } from '@angular/material/icon';
-import { MatListModule } from '@angular/material/list';
-import {NotifierModule, NotifierOptions} from 'angular-notifier';
+import {NotifierModule, NotifierOptions, NotifierService} from 'angular-notifier';
 import { NavComponent } from './core/components/nav/nav.component';
 import { SidenavComponent } from './core/components/sidenav/sidenav.component';
 import { FooterComponent } from './core/components/footer/footer.component';
+import { environment } from 'src/environments/environment';
 
 const notifierDefaultOptions: NotifierOptions = {
   position: {
@@ -90,11 +85,7 @@ const notifierDefaultOptions: NotifierOptions = {
     ReactiveFormsModule,
     LayoutModule,
     NotifierModule.withConfig(notifierDefaultOptions), //default, info, success, error, warning
-    MatToolbarModule,
-    MatButtonModule,
-    MatSidenavModule,
-    MatIconModule,
-    MatListModule,
+    MaterialModule,
     AppRoutingModule,
   ],
 
@@ -103,6 +94,7 @@ const notifierDefaultOptions: NotifierOptions = {
   providers: [
     httpInterceptorProviders, 
     DialogService, 
+    NotifierService,
     {provide: APP_CONFIG, useValue: AppConfig}
   ],
 

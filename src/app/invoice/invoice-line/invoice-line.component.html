@@ -1,4 +1,4 @@
-<button mat-raised-button color="primary" (click)="openNewEntryDialog()">Create New Entry</button>
+<button mat-raised-button color="primary" (click)="openNewEntryDialog()" *ngIf="!readonly">Create New Entry</button>
 <table mat-table [dataSource]="invoiceLines" matSort>
         
     <ng-container matColumnDef="product">
@@ -41,7 +41,7 @@
     <ng-container matColumnDef="actions">
         <th mat-header-cell *matHeaderCellDef></th>
         <td mat-cell *matCellDef="let row; let i=index">
-        <div class="button-row">
+        <div class="button-row" *ngIf="!readonly">
             <button mat-icon-button color="warn" (click)="openEditDialog(row, i)"><mat-icon>edit</mat-icon></button>
             <button mat-icon-button color="warn" (click)="delete(i)"><mat-icon>delete</mat-icon></button>
         </div>

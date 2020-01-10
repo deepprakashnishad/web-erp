@@ -41,7 +41,6 @@ export class PersonAddEditComponent implements OnInit {
 
   	if(this.data && this.data.person){
   		this.person = this.data.person;
-      console.log(this.person);
       this.title = "Edit " + this.data.person.name;
   	}else{
   		this.person = {id:undefined, name:"", mobile:"", email:"", permissions:[], status:"", role: null};

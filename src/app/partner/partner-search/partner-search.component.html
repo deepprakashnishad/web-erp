@@ -2,7 +2,22 @@
 	<div fxFlex>
 		<form>
 			<mat-form-field>
-			  <input type="text" placeholder="Select Partner" matInput [formControl]="mControl" [matAutocomplete]="auto" (focus)="onFocus()">
+			  <input 
+				type="text" 
+				placeholder="Select Partner" 
+				matInput 
+				[formControl]="mControl" 
+				[matAutocomplete]="auto" 
+				(focus)="onFocus()"
+				[attr.disabled]="disabled?true:null">
+				<button mat-button 
+				  *ngIf="selectedPartner && !disabled" 
+				  matSuffix 
+				  mat-icon-button 
+				  aria-label="Clear" 
+				  (click)="clearSelection()">
+				<mat-icon>close</mat-icon>
+			  </button>
 			</mat-form-field>
 
 			<mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="itemSelected($event)">
@@ -10,7 +25,7 @@
 			</mat-autocomplete>
 		</form>
 	</div>
-	<div fxFlex="20">
+	<div fxFlex="20" *ngIf="!disabled">
 		<button mat-button color="primary" *ngIf="!selectedPartner" [routerLink]="['/partner/create']">
 			Create <mat-icon aria-label="Edit">add</mat-icon>
 		</button>

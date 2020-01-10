@@ -5,8 +5,16 @@ import { PartnerComponent } from './partner.component';
 import { CreatePartnerComponent } from './create-partner/create-partner.component';
 
 const partnerRoutes: Routes = [
+	{
+		path:"",
+		redirectTo: "index/"
+	},
 	{ 
 		path: 'index',
+		redirectTo: "index/"
+	},
+	{ 
+		path: 'index/:type',
 		children:[
 			{
 				path: "",
@@ -17,7 +25,7 @@ const partnerRoutes: Routes = [
 		]
 	},
 	{
-		path: 'create',
+		path: 'create/:type',
 		children:[
 			{
 				path: "",

@@ -18,14 +18,15 @@ import { PartnerModule } from '../partner/partner.module';
 import { InvoiceLineComponent } from './invoice-line/invoice-line.component';
 import { CreateInvoiceLineComponent } from './invoice-line/create-invoice-line/create-invoice-line.component';
 import { ProductModule } from '../product/product.module';
-
+import { RefundInvoiceComponent } from './refund-invoice/refund-invoice.component';
 
 @NgModule({
   declarations: [
   	InvoiceListComponent,
     CreateInvoiceComponent,
     InvoiceLineComponent,
-    CreateInvoiceLineComponent
+    CreateInvoiceLineComponent,
+    RefundInvoiceComponent
   ],
   imports: [
     CommonModule,
@@ -42,6 +43,6 @@ import { ProductModule } from '../product/product.module';
   ],
   providers: [ InvoiceService ],
   exports: [],
-  entryComponents:[CreateInvoiceLineComponent]
+  entryComponents:[CreateInvoiceLineComponent, RefundInvoiceComponent]
 })
 export class InvoiceModule { }

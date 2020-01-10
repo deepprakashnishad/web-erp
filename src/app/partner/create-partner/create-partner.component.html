@@ -6,7 +6,7 @@
 		  	<i class="fa fa-save"></i>
 		  	<span *ngIf="partner.id">Update</span><span *ngIf="!partner.id">Save</span>
 		  </button>
-		  <button mat-button>
+		  <button mat-button (click)="discard()">
 			<i class="fa fa-trash"></i>
 		  	Discard
 		  </button>
@@ -19,16 +19,16 @@
 				<img src="assets/images/blank-profile-picture_100X100.png">
 			</mat-card>
 			<div fxLayout="column" fxLayoutAlign="space-between start">
-				<mat-radio-group aria-label="Select an option" formControlName="partnerType">
+				<mat-radio-group aria-label="Select an option" [(ngModel)]="partner.partnerType" formControlName="partnerType">
 					<mat-radio-button value="company">Company</mat-radio-button>
 				  <mat-radio-button value="individual">Individual</mat-radio-button>
 				</mat-radio-group>
-				<mat-form-field class="title" fxFlexAlign="bottom" appearance="outline">
+				<mat-form-field class="title">
 					<mat-label>Name</mat-label>
-					<input matInput placeholder="Name" formControlName="name">
-				</mat-form-field>
+					<input matInput placeholder="Name" formControlName="name">	
+				</mat-form-field>				
 				<div fxLayoutGap="15px" *ngIf="partner.partnerType==='individual'">
-					<app-partner-search (selected)="selected($event)"></app-partner-search>
+					<app-partner-search (selected)="partnerSelected($event)"></app-partner-search>
 					<mat-form-field>
 						<input matInput placeholder="Designation" formControlName="designation">
 					</mat-form-field>
@@ -77,7 +77,7 @@
 			</div>
 			<div fxLayout="column" fxFlex="40">
 				<mat-label></mat-label>
-				<mat-form-field  *ngIf="partnerType==='individual'">
+				<mat-form-field  *ngIf="partner.partnerType.match('individual')">
 					<input matInput placeholder="Website" formControlName="website">	
 				</mat-form-field>
 				<mat-form-field>
@@ -116,12 +116,12 @@
 					<div fxLayout="row wrap" fxLayoutAlign="space-around center" fxLayoutGap="32px">
 						<div fxFlex="auto">
 							<h2>Sales</h2>
-							<mat-checkbox labelPosition="before">Is a customer</mat-checkbox>	
+							<mat-checkbox labelPosition="before" [ngModel]="partner.isCustomer" formControlName="isCustomer">Is a customer</mat-checkbox>	
 							<app-person-search></app-person-search>
 						</div>
 						<div fxFlex="auto">
 							<h2>Purchase</h2>
-							<mat-checkbox labelPosition="before">Is a vendor</mat-checkbox>	
+							<mat-checkbox labelPosition="before" [ngModel]="partner.isSupplier" formControlName="isSupplier">Is a vendor</mat-checkbox>	
 						</div>
 						<div fxFlex="auto">
 							<h2>Payments</h2>

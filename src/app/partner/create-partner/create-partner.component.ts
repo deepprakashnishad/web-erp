@@ -8,6 +8,8 @@ import { Partner } from './../partner';
 import { PaymentTerm } from './../../accounts/payment-terms/payment-term';
 import { MatAutocompleteSelectedEvent, MatAutocompleteTrigger } from '@angular/material';
 import { CreateAddressComponent } from './../../shared/components/address/create-address/create-address.component';
+import { NotifierService } from 'angular-notifier';
+import { Location } from '@angular/common';
 
 
 
@@ -31,29 +33,38 @@ export class CreatePartnerComponent implements OnInit {
   		private partnerService: PartnerService,
       private formBuilder: FormBuilder,
       private route: ActivatedRoute,
+      private notifier: NotifierService,
+      private location: Location
   	) {
       this.partnerForm = formBuilder.group({
         name: ['', [Validators.required]],
-        partnerType: ['company', [Validators.required]]
+        partnerType: ['company', [Validators.required]],
+        designation:['']
       });
     }
 
 	ngOnInit() {
     var id = this.route.snapshot.paramMap.get("id");
     this.partner = new Partner(); 
+    var type = this.route.snapshot.paramMap.get("type");
+    if(type && type.match("customer")){
+      this.partner.isCustomer = true; 
+    }else if(type && type.match("vendor")){
+      this.partner.isSupplier = true;
+    }
     if (id) { 
       this.partnerService.getPartner({id: id}).subscribe((res)=>{
         this.partner=res[0];
         this.initializePartnerAddressForm();
         this.setForm();
       });
-    } 
+    }
 	}
 
   setForm(){
     this.partnerForm.get("name").setValue(this.partner.name);  
     this.partnerForm.get("partnerType").setValue(this.partner.partnerType);
-
+    this.partnerForm.get("designation").setValue(this.partner.designation);
     this.partnerAddressForm.get("street1").setValue(this.partner.street1);
     this.partnerAddressForm.get("street2").setValue(this.partner.street2);
     this.partnerAddressForm.get("city").setValue(this.partner.city);
@@ -89,22 +100,29 @@ export class CreatePartnerComponent implements OnInit {
     });
 
     this.partnerExtraInfoForm = this.formBuilder.group({
-      internalNotes: ['']
+      internalNotes: [''],
+      isSupplier: [this.partner.isSupplier],
+      isCustomer: [this.partner.isCustomer]
     });
   }
 
   savePartner(){
     this.partner.name = this.partnerForm.get("name").value;
     this.partner.partnerType = this.partnerForm.get("partnerType").value;
+    if(this.partner.partnerType.match("individual")){
+      this.partner.designation = this.partnerForm.get("designation").value;
+    }
     if(!this.partner.id){
       this.partnerService.addPartner(this.partner).subscribe((res)=>{
         this.partner=res;
         this.initializePartnerAddressForm();
+        this.notifier.notify("success", `Partner ${this.partner.name} created successfully`);
       });  
     }else{
       this.updatePartnerInfo();
       this.partnerService.updatePartner(this.partner).subscribe((partner)=>{
         this.partner=partner;
+        this.notifier.notify("success", `Partner ${this.partner.name} updated successfully`);
       });  
     }
     
@@ -125,12 +143,15 @@ export class CreatePartnerComponent implements OnInit {
     this.partner.website = this.partnerAddressForm.get("website").value;
     this.partner.tags = this.partnerAddressForm.get("tags").value;
     this.partner.language = this.partnerAddressForm.get("language").value;
+    this.partner.isCustomer = this.partnerExtraInfoForm.get("isCustomer").value;
+    this.partner.isSupplier = this.partnerExtraInfoForm.get("isSupplier").value;
   }
 
   saveInternalNotes(){
     this.partner.internalNotes = this.partnerExtraInfoForm.get("internalNotes").value;
     this.partnerService.updatePartner(this.partner).subscribe((partner)=>{
       this.partner=partner;
+      this.notifier.notify("success", "Internal notes updated successfully.");
     });
   }
 
@@ -140,5 +161,12 @@ export class CreatePartnerComponent implements OnInit {
 
   purchasePaymentTermSelected(event){
     this.partner.purchasePaymentTermId = event.id;
+  }
+
+  partnerSelected(event){
+  }
+
+  discard(){
+    this.location.back();
   }
 }

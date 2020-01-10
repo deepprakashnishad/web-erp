@@ -34,7 +34,7 @@ export class FiscalPositionComponent implements OnInit {
   }
 
   initializeTable(){
-    this.accountsService.getFiscalPositions().subscribe((res)=>{
+    this.accountsService.getFiscalPositions({}).subscribe((res)=>{
       this.fiscalPositions = res;
     });
   }

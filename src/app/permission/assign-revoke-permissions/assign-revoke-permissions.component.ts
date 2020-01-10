@@ -40,7 +40,8 @@ export class AssignRevokePermissionsComponent implements OnInit {
   	}
 
   	ngOnChanges(changes: {[propKey: string]: SimpleChange}) {
-  		this.updateRestrictedPermissions();
+		this.updateRestrictedPermissions();
+		console.log(changes);  
   	}
 
   	constructor(

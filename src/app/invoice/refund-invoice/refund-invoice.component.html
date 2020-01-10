@@ -1,0 +1,38 @@
+<mat-card>
+  <mat-card-header><mat-card-title>Refund Invoice</mat-card-title></mat-card-header>
+  <mat-divider></mat-divider>
+  <mat-card-content>
+    <form [formGroup]="refundForm">
+      <div fxLayout="row" fxLayoutGap="24px">
+        <div fxLayout="row" fxFlex="65" fxLayoutGap="12px">
+          <mat-label>Refund Method</mat-label>
+          <mat-divider [vertical]="true"></mat-divider>
+          <mat-radio-group *ngIf="refundInvoice.refund" [(ngModel)]="refundInvoice.refund.type" formControlName="type" fxLayout="column" fxLayoutGap="8px">
+            <mat-radio-button [value]="'refundDraft'">Create a draft refund</mat-radio-button>
+            <mat-radio-button [value]="'cancel'">Cancel: Create and reconcile refund</mat-radio-button>
+            <mat-radio-button [value]="'modify'">Modify: create refund, reconcile and create a new draft invoice</mat-radio-button>
+          </mat-radio-group>
+        </div>
+        <div class="description" fxFlex="35">
+          <span *ngIf="refundInvoice.refund.type.match('refundDraft')">You will be able to edit and validate this credit note directly or keep it draft, waiting for the document to be issued by your supplier/customer.</span>
+          <span *ngIf="refundInvoice.refund.type.match('cancel')">Use this option if you want to cancel an invoice you should not have issued. The credit note will be created, validated and reconciled with the invoice. You will not be able to modify the credit note.</span>
+          <span *ngIf="refundInvoice.refund.type.match('modify')">Use this option if you want to cancel an invoice and create a new one. The credit note will be created, validated and reconciled with the current invoice. A new, draft, invoice will be created so that you can edit it.</span>            
+        </div>
+      </div>
+      
+      <mat-form-field>
+        <mat-label>Reason for refund</mat-label>
+        <input matInput placeholder="Reason for refund" formControlName="description"/>
+      </mat-form-field>
+      <mat-form-field>
+        <input matInput [matDatepicker]="picker" placeholder="Refund Invoice Date" formControlName="refundInvoiceDate">
+        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+      </mat-form-field>
+    </form>
+  </mat-card-content>
+  <mat-card-actions>
+    <button color="primary" mat-raised-button (click)="createRefund()" [disabled]="refundForm.invalid">Create Refund</button>
+    <button color="primary" mat-raised-button (click)="discard()">Discard</button>
+  </mat-card-actions>
+</mat-card>

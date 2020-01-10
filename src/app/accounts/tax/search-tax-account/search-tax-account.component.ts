@@ -14,6 +14,7 @@ import { AccountsService } from '../../accounts.service';
 })
 export class SearchTaxAccountComponent implements OnInit, OnChanges {
 
+  @Input() disabled: boolean = false;
   @Input() placeholder?: string = "Select Tax Account";
   @Input() selectedTaxAccount?: TaxAccount;
   @Input() selectedTaxAccountId?: string;
@@ -103,5 +104,11 @@ export class SearchTaxAccountComponent implements OnInit, OnChanges {
         this.selectedTaxAccount = result;
       }
     });
+  }
+
+  clearSelection(){
+    this.selected.emit(undefined);
+    this.selectedTaxAccount = undefined;
+    this.mControl.setValue(null);
   }
 }

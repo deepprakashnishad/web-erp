@@ -6,7 +6,7 @@
 		  	<i class="fa fa-save"></i>
 		  	<span *ngIf="product.id">Update</span><span *ngIf="!product.id">Save</span>
 		  </button>
-		  <button mat-button>
+		  <button mat-button (click)="discard()">
 			<i class="fa fa-trash"></i>
 		  	Discard
 		  </button>

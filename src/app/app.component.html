@@ -4,7 +4,6 @@
   </header>
   <!-- Main -->
   <main class="main-container" fxFlex="grow">
-    <!-- <app-sidenav #sidebar></app-sidenav> -->
       <app-sidenav #sidebar *ngIf="isSidenav" fxFlex="auto"></app-sidenav>
       <div class="content-container-without-sidenav" *ngIf="!isSidenav" fxFlex="auto">
         <router-outlet #m="outlet"></router-outlet>

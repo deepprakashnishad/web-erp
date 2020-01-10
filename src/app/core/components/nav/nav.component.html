@@ -1,3 +1,4 @@
+<app-progress-spinner></app-progress-spinner>
 <mat-toolbar class="navbar" color="primary">
 	<span>My ERP</span>
 	<div>
@@ -6,8 +7,8 @@
 		<span class="nav-item" [routerLink]="['role/index']">Role</span>
 		<span class="nav-item" [routerLink]="['person/index']">Person</span>
 		<span class="nav-item" [routerLink]="['accounts/index']">Accounting</span>
-		<span class="nav-item" [routerLink]="['settings']">Settings</span>
+		<!-- <span class="nav-item" [routerLink]="['settings']">Settings</span> -->
 		<span class="nav-item" *ngIf="!isAuthenticated" [routerLink]="['login']">Sign In</span>
-		<span class="nav-item" *ngIf="isAuthenticated" [routerLink]="['']">Sign Out</span>
+		<span class="nav-item" *ngIf="isAuthenticated" (click)="signOut()">Sign Out</span>
 	</div>
 </mat-toolbar>

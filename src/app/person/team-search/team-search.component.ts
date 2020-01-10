@@ -22,7 +22,8 @@ import { NotifierService } from 'angular-notifier';
 export class TeamSearchComponent implements OnInit {
 
   mControl = new FormControl();
-  @Input() placeholder?: string = "Select Team";
+  @Input() disabled: boolean = false;
+   @Input() placeholder?: string = "Select Team";
   @Input() selectedTeam: Team;
 
 	@Output() teamSelected = new EventEmitter<Team>();
@@ -40,7 +41,7 @@ export class TeamSearchComponent implements OnInit {
 
   ngOnInit() {
   	this.mControl.valueChanges.subscribe(val => {
-      if(typeof val === "string" && val.length > 1){
+      if(typeof val === "string"){
         this.personService.fetchFilteredTeamList(val)
         .subscribe((teamList)=>{
           this.filteredTeams = teamList;
@@ -110,5 +111,10 @@ export class TeamSearchComponent implements OnInit {
       }
       
     });
+  }
+
+  clearSelection(){
+    this.selectedTeam = undefined;
+    this.mControl.setValue(null);
   }
 }

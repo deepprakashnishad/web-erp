@@ -8,10 +8,16 @@
 				  matInput 
 				  [formControl]="personControl" 
 				  [matAutocomplete]="personAuto" 
-				  (focus)="onFocus()"/>
+				  (focus)="onFocus()"
+				  [attr.disabled]="disabled?true:null"/>
 
-			  <mat-hint>Type person name, mobile or email</mat-hint>
-			  <button mat-button *ngIf="selectedPerson" matSuffix mat-icon-button aria-label="Clear" (click)="clearSelection()">
+			  <mat-hint>Type person name, mobile or email {{disabled}}</mat-hint>
+			  <button mat-button 
+				  *ngIf="selectedPerson && !disabled" 
+				  matSuffix 
+				  mat-icon-button 
+				  aria-label="Clear" 
+				  (click)="clearSelection()">
 				<mat-icon>close</mat-icon>
 			  </button>
 			</mat-form-field>
@@ -25,7 +31,7 @@
 			</mat-autocomplete>
 		</form>
 	</div>
-	<div fxFlex="20">
+	<div fxFlex="20" *ngIf="!disabled">
 		<button mat-button color="primary" *ngIf="!selectedPerson" (click)="onAddClick()">
 			Create <mat-icon aria-label="Edit">add</mat-icon>
 		</button>

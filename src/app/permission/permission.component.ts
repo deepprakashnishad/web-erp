@@ -4,6 +4,7 @@ import { AddEditPermissionComponent } from './add-edit-permission/add-edit-permi
 import { AuthenticationService } from '../authentication/authentication.service';
 import { PermissionService } from './permission.service';
 import { Permission } from './permission';
+import { NotifierService } from 'angular-notifier';
 
 @Component({
   selector: 'app-permission',
@@ -19,7 +20,7 @@ export class PermissionComponent implements OnInit {
   constructor(
   	private permissionService: PermissionService,
     private dialog: MatDialog,
-    private snackBar: MatSnackBar,
+    private notifier: NotifierService,
     private authenticationService: AuthenticationService
   ) { }
 
@@ -41,10 +42,7 @@ export class PermissionComponent implements OnInit {
     dialogRef.afterClosed().subscribe((result) => {
       if(result){
         this.permissions.push(result.permission);
-        this.snackBar.open(
-          result.msg, "Dismiss", {
-          duration: 5000
-        });
+        this.notifier.notify("success", result.msg);
       }
     });
   }

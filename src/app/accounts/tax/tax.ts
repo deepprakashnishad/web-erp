@@ -16,4 +16,9 @@ export class Tax{
     includedInPrice: boolean;
     affectBaseOfSubsequentTax: boolean;
     taxAdjustment: boolean;
+
+    constructor(){
+        this.computation = "";
+        this.value = 0.0;
+    }
 }

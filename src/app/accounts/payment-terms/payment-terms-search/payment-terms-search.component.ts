@@ -1,4 +1,4 @@
-import { Component, OnInit, Output, Input, EventEmitter, ViewChild } from '@angular/core';
+import { Component, OnInit, Output, Input, EventEmitter, ViewChild, SimpleChange } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { Observable } from 'rxjs';
 import { map, startWith } from 'rxjs/operators';
@@ -14,7 +14,8 @@ import { MatAutocompleteSelectedEvent, MatAutocompleteTrigger } from '@angular/m
 })
 export class PaymentTermsSearchComponent implements OnInit {
 
-  selectedPaymentTerm: PaymentTerm;
+  @Input() disabled: boolean = false;
+  @Input() selectedPaymentTerm?: PaymentTerm;
   @Input() paymentTermId?: string;
   @Output() selected = new EventEmitter<PaymentTerm>()
   mControl = new FormControl();
@@ -50,6 +51,22 @@ export class PaymentTermsSearchComponent implements OnInit {
     }))
   }
 
+  ngOnChanges(changes: {[propKey: string]: SimpleChange}){
+    let log: string[] = [];
+    for (let propName in changes) {
+      let changedProp = changes[propName];
+      if(propName==="selectedPaymentTerm" && changedProp.currentValue!==undefined){
+        this.mControl.setValue(this.selectedPaymentTerm);
+      }
+      if(propName==="selectedPaymentTermId" && changedProp.currentValue!==undefined){
+        this.accountService.getPaymentTerms({id: this.paymentTermId}).subscribe(res=>{
+          this.selectedPaymentTerm = res[0];
+          this.mControl.setValue(this.selectedPaymentTerm);
+        });
+      }
+    }
+  }
+
   onFocus(){
     this.trigger._onChange(""); 
     this.trigger.openPanel();
@@ -67,5 +84,11 @@ export class PaymentTermsSearchComponent implements OnInit {
   itemSelected(event: MatAutocompleteSelectedEvent): void {
     this.selectedPaymentTerm = event.option.value;
     this.selected.emit(event.option.value);
+  }
+
+  clearSelection(){
+    this.selectedPaymentTerm = undefined;
+    this.mControl.setValue(null);
+    this.selected.emit(this.selectedPaymentTerm);
   }
 }

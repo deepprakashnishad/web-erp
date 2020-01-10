@@ -1,0 +1,38 @@
+<mat-card>
+    <mat-card-header fxLayout="row">
+      <mat-card-title>{{title}}</mat-card-title>
+    </mat-card-header>
+    <mat-divider></mat-divider>
+    <mat-card-content>
+      <form [formGroup]="formGroup">
+          <div fxLayout="row" fxLayoutAlign="space-between start" fxLayoutGap="24px">
+            <div fxLayout="column" fxLayoutAlign="start start" fxFlex="48">
+                <mat-form-field class="title" fxFlexAlign="bottom" appearance="outline">
+                  <mat-label>Name</mat-label>
+                  <input matInput placeholder="Name" formControlName="name">
+                </mat-form-field>
+                <mat-form-field fxFlexAlign="bottom" appearance="outline">
+                  <mat-label>Short Code</mat-label>
+                  <input matInput placeholder="Short code" formControlName="code">
+                </mat-form-field>
+            </div>
+            <div fxLayout="column" fxFlex="grow">
+                <mat-form-field fxFlexAlign="bottom" appearance="outline">
+                  <mat-label>Calling Code</mat-label>
+                  <input matInput placeholder="Calling code" formControlName="callingCode">
+                </mat-form-field>
+            </div>
+          </div>
+      </form>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-raised-button color="primary" (click)="save()" [disabled]="formGroup.invalid">
+        <i class="fa fa-save"></i>
+        <span *ngIf="country.id">Update</span><span *ngIf="!country.id">Save</span>
+      </button>
+      <button mat-button (click)="discard()">
+      <i class="fa fa-trash"></i>
+        Discard
+      </button>
+    </mat-card-actions>
+</mat-card>

@@ -7,6 +7,7 @@ import { ProductService } from './../product.service';
 import { Product } from './../product';
 import { MatAutocompleteSelectedEvent, MatAutocompleteTrigger } from '@angular/material';
 import { NotifierService } from 'angular-notifier';
+import { Location } from '@angular/common';
 
 
 @Component({
@@ -24,7 +25,8 @@ export class CreateProductComponent implements OnInit {
   		private productService: ProductService,
       private formBuilder: FormBuilder,
       private route: ActivatedRoute,
-      private notifier: NotifierService
+      private notifier: NotifierService,
+      private location: Location
   	) {
       this.productForm = formBuilder.group({
         name: ['', [Validators.required]],
@@ -118,5 +120,9 @@ export class CreateProductComponent implements OnInit {
 
   selectedProductTaxonomyModified(event){
     this.product.taxonomy = event;
+  }
+
+  discard(){
+    this.location.back();
   }
 }

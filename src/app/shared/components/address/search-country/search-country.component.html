@@ -1,0 +1,21 @@
+<div fxLayout="row" fxLayoutAlign="start center">
+  <div fxFlex="grow">
+    <form>
+      <mat-form-field>
+        <input type="text" [placeholder]="placeholder" matInput [formControl]="mControl" [matAutocomplete]="auto" (focus)="onFocus()">
+        <button mat-button *ngIf="selectedCountry" matSuffix mat-icon-button aria-label="Clear" (click)="clearSelection()">
+          <mat-icon>close</mat-icon>
+        </button>
+      </mat-form-field>
+
+      <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="itemSelected($event)">
+        <mat-option *ngFor="let item of itemFilteredList | async" [value]="item">{{item.name}}</mat-option>
+      </mat-autocomplete>
+    </form>
+  </div>
+  <div fxFlex>
+    <button mat-icon-button color="primary" (click)="openCreateEditDialog()">
+      <mat-icon><i class="fa fa-external-link" aria-hidden="true"></i></mat-icon>
+    </button>
+  </div>
+</div>

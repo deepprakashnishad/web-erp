@@ -24,7 +24,7 @@ export class InvoiceService {
      this.invoiceUrl = config.BASE_URL + '/invoice';
   }
 
-  getInvoice(criteria): Observable<Array<Invoice>> {
+  getInvoicesByCriteria(criteria): Observable<Array<Invoice>> {
     return this.http.get<Invoice>(this.invoiceUrl, {
       params: criteria
     })

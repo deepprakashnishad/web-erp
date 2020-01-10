@@ -45,14 +45,14 @@ export class AddEditPermissionComponent implements OnInit {
   	if(permission.id === undefined || permission.id === null){
   		this.permissionService.addPermission(permission)
   		.subscribe((permission)=>{
-  			this.dialogRef.close({permission, msg: permission.permission+" permission created successfully"});
+  			this.dialogRef.close({permission:permission, msg: permission.permission+" permission created successfully"});
   		}, (err)=>{
         alert(err.error.msg);
       });
   	}else{
   		this.permissionService.updatePermission(permission)
   		.subscribe((permission)=>{
-  			this.dialogRef.close({permission: permission, msg: permission.permission+" permission updated successfully"});
+  			this.dialogRef.close({permission: permission[0], msg: permission.permission+" permission updated successfully"});
   		}, error=>{
   			this.errors.push(error.error.msg);
   		});

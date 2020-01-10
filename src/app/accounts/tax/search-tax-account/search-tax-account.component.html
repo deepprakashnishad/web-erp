@@ -2,7 +2,10 @@
   <div fxFlex="grow">
     <form>
       <mat-form-field>
-        <input type="text" [placeholder]="placeholder" matInput [formControl]="mControl" [matAutocomplete]="auto" (focus)="onFocus()">
+        <input type="text" [placeholder]="placeholder" matInput [formControl]="mControl" [matAutocomplete]="auto" (focus)="onFocus()" [attr.disabled]="disabled">
+        <button mat-button *ngIf="selectedTaxAccount && !disabled" matSuffix mat-icon-button aria-label="Clear" (click)="clearSelection()">
+          <mat-icon>close</mat-icon>
+        </button>
       </mat-form-field>
 
       <mat-autocomplete #auto="matAutocomplete" [displayWith]="displayFn" (optionSelected)="itemSelected($event)">
@@ -10,7 +13,7 @@
       </mat-autocomplete>
     </form>
   </div>
-  <div fxFlex>
+  <div fxFlex *ngIf="!disabled">
     <button mat-icon-button color="primary" (click)="openCreateEditTaxAccountDialog()">
       <mat-icon><i class="fa fa-external-link" aria-hidden="true"></i></mat-icon>
     </button>

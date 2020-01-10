@@ -1,5 +1,5 @@
 <div class="container">
 	<button class="pull-right" mat-raised-button color="primary"
-	 (click)="openAddEditPermissionDialog(permission)" *ngIf="isAddPermitted">Add New Permission</button>
+	 (click)="openAddEditPermissionDialog()" *ngIf="isAddPermitted">Add New Permission</button>
 	<app-view-permissions [permissions]="permissions" [isEditPermitted]="isEditPermitted"></app-view-permissions>
 </div>

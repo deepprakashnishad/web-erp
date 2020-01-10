@@ -12,6 +12,7 @@ import { NotifierService } from 'angular-notifier';
 import { FiscalPosition } from './fiscal-position/fiscal-position';
 import { TaxMap } from './tax-map';
 import { TaxAccountMap } from './tax-account-map';
+import { Journal } from './journal/journal';
 
 
 @Injectable({
@@ -25,6 +26,7 @@ export class AccountsService {
   private taxAccountUrl: string;
   private taxGroupUrl: string;
   private fiscalPositionUrl: string;
+  private journalUrl: string;
 
   constructor(
   	@Inject(APP_CONFIG) config: IAppConfig,
@@ -36,6 +38,7 @@ export class AccountsService {
      this.taxAccountUrl = this.accountUrl + '/tax-accounts';
      this.taxGroupUrl = this.accountUrl + '/tax-groups';
      this.fiscalPositionUrl = this.accountUrl + '/fiscal-position';
+     this.journalUrl = this.accountUrl + '/journal';
   }
 
   getPaymentTerms(criteria?: any): Observable<Array<PaymentTerm>> {
@@ -166,8 +169,8 @@ export class AccountsService {
        catchError(this.handleError('Delete Tax Group', null)));
   }
 
-  getFiscalPositions(): Observable<Array<FiscalPosition>>{
-    return this.http.get<Array<FiscalPosition>>(this.fiscalPositionUrl).pipe(
+  getFiscalPositions(criteria): Observable<Array<FiscalPosition>>{
+    return this.http.get<Array<FiscalPosition>>(this.fiscalPositionUrl, criteria).pipe(
       retry(2),
       catchError(this.handleError('Get fiscal positions', null)));
   }
@@ -207,6 +210,35 @@ export class AccountsService {
     .pipe(
       retry(2),
       catchError(this.handleError('Get tax account map', null)));
+  }
+
+  getJournals(criteria): Observable<Array<Journal>>{
+    return this.http.get<Array<Journal>>(this.journalUrl, criteria).pipe(
+      retry(2),
+      catchError(this.handleError('Get fiscal positions', null)));
+  }
+
+  addJournal(Journal): Observable<Journal> {
+    return this.http.post<Journal>(this.journalUrl, Journal)
+    .pipe(
+        retry(2),
+        catchError(this.handleError('Add fiscal positions', null))
+      )
+  }
+
+  updateJournal(Journal): Observable<Journal> {
+    return this.http.put<TaxGroup>(this.journalUrl, Journal)
+      .pipe(
+        retry(2),
+        catchError(this.handleError('Update fiscal positions', null))
+      )
+  }
+
+  deleteJournals(id): Observable<Journal> {
+    return this.http.delete<Journal>(this.journalUrl +'/'+ id)
+   .pipe(
+      retry(2),
+      catchError(this.handleError('Delete fiscal positions', null)));
   }
 
   private handleError<T> (operation = 'operation', result?: T) {

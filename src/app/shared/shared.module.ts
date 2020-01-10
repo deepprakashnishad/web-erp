@@ -1,7 +1,7 @@
 import { NgModule, NO_ERRORS_SCHEMA } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { MaterialModule } from './../material.module'
-import { FileUploadModule } from 'ng2-file-upload';
+import { MaterialModule } from './../material.module';
+import {NgxPrintModule} from 'ngx-print';
 import { ListTransferComponent } from './list-transfer/list-transfer.component';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms'
 import { CapitalizeDirective } from './../directives/capitalize.directive';
@@ -27,6 +27,12 @@ import { ProgressSpinnerComponent } from './components/progress-spinner/progress
 import { TagComponent } from './components/tag/tag.component';
 import { TagChipInputComponent } from './components/tag/tag-chip-input/tag-chip-input.component';
 import { CreateTagComponent } from './components/tag/create-tag/create-tag.component';
+import { AddEditCountryComponent } from './components/address/add-edit-country/add-edit-country.component';
+import { AddEditCountryGroupComponent } from './components/address/add-edit-country-group/add-edit-country-group.component';
+import { SearchCountryComponent } from './components/address/search-country/search-country.component';
+import { SearchCountryGroupComponent } from './components/address/search-country-group/search-country-group.component';
+import { CountryChipInputComponent } from './components/address/country-chip-input/country-chip-input.component';
+import { CurrencyComponent } from './components/currency/currency.component';
 
 @NgModule({
   imports: [
@@ -42,6 +48,7 @@ import { CreateTagComponent } from './components/tag/create-tag/create-tag.compo
     MatListModule,
     FlexLayoutModule,
     RouterModule,
+    NgxPrintModule
   ],
   declarations: [
   	ListTransferComponent,
@@ -59,9 +66,16 @@ import { CreateTagComponent } from './components/tag/create-tag/create-tag.compo
     ProgressSpinnerComponent,
     TagComponent,
     TagChipInputComponent,
-    CreateTagComponent
+    CreateTagComponent,
+    AddEditCountryComponent,
+    AddEditCountryGroupComponent,
+    SearchCountryComponent,
+    SearchCountryGroupComponent,
+    CountryChipInputComponent,
+    CurrencyComponent
   ],
   exports: [
+    NgxPrintModule,
     ListTransferComponent, 
     CapitalizeDirective,  
     CapitalizeFirstLetterDirective,
@@ -74,13 +88,18 @@ import { CreateTagComponent } from './components/tag/create-tag/create-tag.compo
     CreateAddressComponent,
     PaymentTermsSearchComponent,
     ConfirmDialogComponent,
-    TagChipInputComponent
+    TagChipInputComponent,
+    SearchCountryComponent,
+    SearchCountryGroupComponent,
+    CurrencyComponent
   ],
   entryComponents: [
     CreateAddressComponent,
     ConfirmDialogComponent,
     TagComponent,
-    CreateTagComponent
+    CreateTagComponent,
+    AddEditCountryComponent,
+    AddEditCountryGroupComponent
   ],
   schemas: [NO_ERRORS_SCHEMA],
 })
